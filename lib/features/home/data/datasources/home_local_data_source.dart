@@ -64,8 +64,9 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
       if (raw is List) {
         return raw.map((item) {
           if (item is SelectionsModel) return item;
-          if (item is Map)
+          if (item is Map) {
             return SelectionsModel.fromJson(Map<String, dynamic>.from(item));
+          }
           return SelectionsModel.fromJson(item);
         }).toList();
       }
