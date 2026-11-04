@@ -46,17 +46,10 @@ Future<void> showFilterBottomSheet(BuildContext context) {
       title: l10n.filterProducts,
       child: Consumer(
         builder: (context, ref, _) {
+          ref.watch(productSearchControllerProvider);
           final notifier = ref.read(productSearchControllerProvider.notifier);
-          final brands = ref.watch(
-            productSearchControllerProvider.notifier.select(
-              (n) => n.availableBrands,
-            ),
-          );
-          final selectedBrand = ref.watch(
-            productSearchControllerProvider.notifier.select(
-              (n) => n.selectedBrand,
-            ),
-          );
+          final brands = notifier.availableBrands;
+          final selectedBrand = notifier.selectedBrand;
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
