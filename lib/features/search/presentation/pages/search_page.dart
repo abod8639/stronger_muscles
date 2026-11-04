@@ -47,9 +47,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget build(BuildContext context) {
     final searchState = ref.watch(productSearchControllerProvider);
     final searchNotifier = ref.read(productSearchControllerProvider.notifier);
-    final isSearching = ref.watch(
-      productSearchControllerProvider.notifier.select((n) => n.isSearching),
-    );
+    final isSearching = searchNotifier.isSearching;
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -162,18 +160,12 @@ class _SearchFilterChipsRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    // Watch searchState so chips dynamically rebuild whenever search, brand, or price filters change
+    ref.watch(productSearchControllerProvider);
     final notifier = ref.read(productSearchControllerProvider.notifier);
-    final brand = ref.watch(
-      productSearchControllerProvider.notifier.select((n) => n.selectedBrand),
-    );
-    final query = ref.watch(
-      productSearchControllerProvider.notifier.select((n) => n.searchQuery),
-    );
-    final isPriceActive = ref.watch(
-      productSearchControllerProvider.notifier.select(
-        (n) => n.isPriceFilterActive,
-      ),
-    );
+    final brand = notifier.selectedBrand;
+    final query = notifier.searchQuery;
+    final isPriceActive = notifier.isPriceFilterActive;
 
     final minPrice = notifier.filterMinPrice;
     final maxPrice = notifier.filterMaxPrice;
