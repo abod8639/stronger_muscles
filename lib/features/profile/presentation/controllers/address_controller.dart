@@ -211,16 +211,21 @@ class AddressController extends _$AddressController {
               'country': place?.country ?? '',
             },
           );
-          if (data['street'] != null)
+          if (data['street'] != null) {
             streetController.text = data['street'] as String;
-          if (data['city'] != null)
+          }
+          if (data['city'] != null) {
             cityController.text = data['city'] as String;
-          if (data['state'] != null)
+          }
+          if (data['state'] != null) {
             stateController.text = data['state'] as String;
-          if (data['postalCode'] != null)
+          }
+          if (data['postalCode'] != null) {
             postalCodeController.text = data['postalCode'] as String;
-          if (data['country'] != null)
+          }
+          if (data['country'] != null) {
             countryController.text = data['country'] as String;
+          }
           return data;
         },
       );
@@ -259,14 +264,17 @@ class AddressController extends _$AddressController {
           'country': place?.country ?? '',
         },
       );
-      if (data['street'] != null)
+      if (data['street'] != null) {
         streetController.text = data['street'] as String;
+      }
       if (data['city'] != null) cityController.text = data['city'] as String;
       if (data['state'] != null) stateController.text = data['state'] as String;
-      if (data['postalCode'] != null)
+      if (data['postalCode'] != null) {
         postalCodeController.text = data['postalCode'] as String;
-      if (data['country'] != null)
+      }
+      if (data['country'] != null) {
         countryController.text = data['country'] as String;
+      }
       return data;
     } catch (_) {
       ref.read(addressFormLoadingProvider.notifier).setLoading(false);
