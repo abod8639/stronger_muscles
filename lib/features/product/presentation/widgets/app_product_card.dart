@@ -8,6 +8,7 @@ import 'package:stronger_muscles/core/constants/app_colors.dart';
 import 'package:stronger_muscles/core/theme/theme.dart';
 import 'package:stronger_muscles/features/product/data/models/product_model.dart';
 import 'package:stronger_muscles/features/product/domain/entities/product_entity.dart';
+import 'package:stronger_muscles/features/product/presentation/widgets/product_badges.dart';
 import 'package:stronger_muscles/l10n/generated/app_localizations.dart';
 
 /// Reusable product card component built on top of [AppCard] with unified
@@ -70,6 +71,10 @@ class _AppProductCardState extends State<AppProductCard>
     final product = widget.product;
     final isOutOfStock = !product.isInStock;
     final locale = Localizations.localeOf(context).languageCode;
+    final hasBadges =
+        product.newArrival ||
+        product.bestSeller ||
+        product.featured;
 
     return AppCard(
       padding: EdgeInsets.zero,
@@ -94,6 +99,7 @@ class _AppProductCardState extends State<AppProductCard>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
                     _ProductTitle(
                       name: product.getLocalizedName(locale: locale),
                       description: product.getLocalizedDescription(
@@ -101,6 +107,9 @@ class _AppProductCardState extends State<AppProductCard>
                       ),
                       query: widget.query,
                     ),
+                                        if (hasBadges && !isOutOfStock)
+                      buildProductBadges(product, context, 0.4),
+
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
                       crossAxisAlignment: WrapCrossAlignment.center,
