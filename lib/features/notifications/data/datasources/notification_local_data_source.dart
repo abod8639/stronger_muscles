@@ -62,8 +62,9 @@ class NotificationLocalDataSourceImpl implements NotificationLocalDataSource {
       if (raw is List) {
         return raw.map((item) {
           if (item is NotificationModel) return item;
-          if (item is Map)
+          if (item is Map) {
             return NotificationModel.fromJson(Map<String, dynamic>.from(item));
+          }
           return NotificationModel.fromJson(item);
         }).toList();
       }
