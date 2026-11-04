@@ -84,8 +84,9 @@ class _EditUserInfoViewState extends ConsumerState<EditUserInfoView> {
       if (user == null) return;
       if (_nameController.text.isEmpty) _nameController.text = user.name;
       if (_emailController.text.isEmpty) _emailController.text = user.email;
-      if (_phoneController.text.isEmpty && user.phone != null)
+      if (_phoneController.text.isEmpty && user.phone != null) {
         _phoneController.text = user.phone!;
+      }
     });
 
     return Scaffold(
