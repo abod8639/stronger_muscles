@@ -47,6 +47,43 @@ class _FakeHomeController extends HomeController {
   Future<List<ProductEntity>> build() async => [];
 }
 
+class _DynamicProductSearchController extends ProductSearchController {
+  final List<ProductEntity> initialProducts;
+  String? _brand;
+  String _query;
+  bool _searched;
+
+  _DynamicProductSearchController(
+    this.initialProducts, {
+    bool initialHasSearched = false,
+    String? initialBrand,
+  })  : _searched = initialHasSearched,
+        _brand = initialBrand,
+        _query = initialBrand ?? '';
+
+  @override
+  bool get hasSearched => _searched;
+
+  @override
+  String? get selectedBrand => _brand;
+
+  @override
+  String get searchQuery => _query;
+
+  @override
+  void clearBrandFilter() {
+    _brand = null;
+    _query = '';
+    _searched = false;
+    state = AsyncData(initialProducts);
+  }
+
+  @override
+  Future<List<ProductEntity>> build() async {
+    return initialProducts;
+  }
+}
+
 void main() {
   group('SearchPage Widget Tests', () {
     const sampleProduct = ProductEntity(
@@ -136,6 +173,50 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Optimum Nutrition'), findsWidgets);
+    });
+
+    testWidgets('removes brand chip and updates UI when delete icon is pressed', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            productSearchControllerProvider.overrideWith(
+              () => _DynamicProductSearchController(
+                [sampleProduct],
+                initialHasSearched: true,
+                initialBrand: 'Optimum Nutrition',
+              ),
+            ),
+            searchHistoryProvider.overrideWith(() => _FakeSearchHistory()),
+            homeControllerProvider.overrideWith(() => _FakeHomeController()),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: SearchPage(),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(find.byType(InputChip), findsOneWidget);
+      expect(find.textContaining('Optimum Nutrition'), findsWidgets);
+
+      // Tap delete icon on InputChip
+      final deleteBtn = find.descendant(
+        of: find.byType(InputChip),
+        matching: find.byType(InkWell),
+      );
+      if (deleteBtn.evaluate().isNotEmpty) {
+        await tester.tap(deleteBtn.last);
+      } else {
+        await tester.tap(find.byType(InputChip));
+      }
+      await tester.pumpAndSettle();
+
+      expect(find.byType(InputChip), findsNothing);
     });
   });
 }
