@@ -178,8 +178,11 @@ class ProductSearchController extends _$ProductSearchController {
   }
 
   void clearBrandFilter() {
+    final oldBrand = _selectedBrand;
     _selectedBrand = null;
-    if (_searchQuery.isNotEmpty) {
+    if (_searchQuery.isNotEmpty &&
+        (oldBrand == null ||
+            _searchQuery.toLowerCase() != oldBrand.toLowerCase())) {
       _performLocalSearchOnly(_searchQuery);
     } else {
       clearSearch();
