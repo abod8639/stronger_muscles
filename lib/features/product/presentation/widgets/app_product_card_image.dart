@@ -56,7 +56,11 @@ class _AppProductCardImageState extends State<AppProductCardImage> {
     final product = widget.product;
     final images = product.imageUrls;
     final isOutOfStock = !product.isInStock;
-    final hasBadges = product.hasDiscount ;
+    final hasBadges =
+        product.hasDiscount ||
+        product.newArrival ||
+        product.bestSeller ||
+        product.featured;
     final radius = AppRadius.top(AppRadius.lg);
 
     Widget pager = images.isEmpty
@@ -112,7 +116,14 @@ class _AppProductCardImageState extends State<AppProductCardImage> {
           PositionedDirectional(
             top: 1.0,
             end: 3.5,
-            child: buildProductBadges(product, context, 0.4),
+            child: ProductBadges.fromModel(
+              model: product,
+              alpha: 0.4,
+              showOutOfStock: false,
+              showBestSeller: false,
+              showFeatured: false,
+              showNew: false,
+            ),
           ),
         if (isOutOfStock)
           Positioned.fill(
