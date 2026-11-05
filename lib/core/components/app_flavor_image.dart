@@ -89,7 +89,7 @@ final Map<String, FlavorsModel> flavorsData = {
     name: "Lemon",
     color: Colors.yellow,
     image:
-        "https://i.pinimg.com/736x/00/6e/de/006edeee57d453cef689c246f2dbd14c.jpg",
+        "https://i.pinimg.com/736x/e7/33/46/e7334665a8bff0916d55db8533f18455.jpg",
   ),
 };
 
@@ -168,7 +168,7 @@ class AppFlavorImage extends StatelessWidget {
           width: 2,
         ),
         boxShadow: isSelected
-            ? AppShadows.colored(baseColor, alpha: .4, blur: 12.0)
+            ? AppShadows.topBar (baseColor)
             : const [],
         image: DecorationImage(
           image: CachedNetworkImageProvider(
