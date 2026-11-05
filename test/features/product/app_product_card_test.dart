@@ -125,5 +125,39 @@ void main() {
       expect(find.text('نفدت الكمية'), findsNWidgets(2));
       expect(find.text('LE 250.00'), findsNothing);
     });
+
+    testWidgets(
+      'does not overflow when card height is constrained to 278px with badges',
+      (tester) async {
+        final badgeProduct = testProduct.copyWith(
+          name: const LocalizedString(
+            en: 'Optimum Nutrition Gold Standard 100% Whey Protein 5lbs',
+            ar: 'أوبتيموم نوتريشن جولد ستاندرد 100% واي بروتين 5 باوند',
+          ),
+          description: const LocalizedString(
+            en: 'High quality whey isolate protein powder for muscle recovery',
+            ar: 'مسحوق بروتين نقي',
+          ),
+          featured: true,
+          bestSeller: true,
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            child: MaterialApp(
+              home: Scaffold(
+                body: SizedBox(
+                  height: 278,
+                  width: 189,
+                  child: AppProductCard(product: badgeProduct, showName: true),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
