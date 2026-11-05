@@ -94,18 +94,20 @@ class _AppProductCardState extends State<AppProductCard>
             Expanded(
               flex: 2,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12.0, 8.0, 12.0, 12.0),
+                padding: const EdgeInsets.fromLTRB(10.0, 6.0, 10.0, 8.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-
-                    _ProductTitle(
-                      name: product.getLocalizedName(locale: locale),
-                      description: product.getLocalizedDescription(
-                        locale: locale,
+                    Flexible(
+                      child: _ProductTitle(
+                        showBadges: (hasBadges && !isOutOfStock),
+                        name: product.getLocalizedName(locale: locale),
+                        description: product.getLocalizedDescription(
+                          locale: locale,
+                        ),
+                        query: widget.query,
                       ),
-                      query: widget.query,
                     ),
                     if (hasBadges && !isOutOfStock)
                       ProductBadges.fromModel(
@@ -113,6 +115,7 @@ class _AppProductCardState extends State<AppProductCard>
                         alpha: 0.4,
                         showOutOfStock: false,
                         showDiscount: false,
+                        maxBadges: 1,
                       ),
 
                     Wrap(
@@ -160,11 +163,13 @@ class _ProductTitle extends StatelessWidget {
   final String name;
   final String description;
   final String? query;
+  final bool showBadges;
 
   const _ProductTitle({
     required this.name,
     required this.description,
     this.query,
+    required this. showBadges ,
   });
 
   @override
@@ -185,16 +190,16 @@ class _ProductTitle extends StatelessWidget {
           ),
         ),
         if (description.isNotEmpty) ...[
-          const SizedBox(height: 4.0),
+          const SizedBox(height: 2.0),
           Text(
             description,
-            maxLines: 2,
+            maxLines: showBadges ? 1 :3,
             overflow: TextOverflow.ellipsis,
             style: textTheme.bodySmall?.copyWith(
               color: context.colorScheme.onSurfaceVariant.withValues(
                 alpha: 0.75,
               ),
-              height: 1.25,
+              height: 1.2,
             ),
           ),
         ],
