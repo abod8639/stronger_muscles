@@ -111,7 +111,7 @@ class ProductDetailsView extends ConsumerWidget {
                       : null,
                 ),
                 smallGap,
-                buildProductBadges(effectiveProd, context, 0.1),
+                ProductBadges.fromEntity(product: product!, alpha: 0.1),
                 gap,
                 ImageListView(product: effectiveProd),
                 if (effectiveProd.flavors.isNotEmpty) ...[
