@@ -107,8 +107,13 @@ class _AppProductCardState extends State<AppProductCard>
                       ),
                       query: widget.query,
                     ),
-                                        if (hasBadges && !isOutOfStock)
-                      buildProductBadges(product, context, 0.4),
+                    if (hasBadges && !isOutOfStock)
+                      ProductBadges.fromModel(
+                        model: product,
+                        alpha: 0.4,
+                        showOutOfStock: false,
+                        showDiscount: false,
+                      ),
 
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
