@@ -25,16 +25,16 @@ class CartItemCard extends StatelessWidget {
         .round();
     final flavor = item.selectedFlavor;
 
-            final flavorDetails = (flavor != null && flavor.isNotEmpty)
+    final flavorDetails = (flavor != null && flavor.isNotEmpty)
         ? ((item.selectedFlavorImage != null &&
-                item.selectedFlavorImage!.isNotEmpty &&
-                item.selectedFlavorImage != 'null')
-            ? FlavorsModel(
-                name: flavor,
-                color: getFlavorDetails(flavor).color,
-                image: item.selectedFlavorImage!,
-              )
-            : getFlavorDetails(flavor))
+                  item.selectedFlavorImage!.isNotEmpty &&
+                  item.selectedFlavorImage != 'null')
+              ? FlavorsModel(
+                  name: flavor,
+                  color: getFlavorDetails(flavor).color,
+                  image: item.selectedFlavorImage!,
+                )
+              : getFlavorDetails(flavor))
         : null;
 
     return AppCard(
@@ -67,11 +67,11 @@ class CartItemCard extends StatelessWidget {
                   memCacheHeight: cacheSize,
                 ),
               ),
-             const SizedBox(height: 5),
+              const SizedBox(height: 5),
               if (flavorDetails != null)
                 FlavorImage(
                   width: _imageSize,
-                  height: _imageSize/2.5,
+                  height: _imageSize / 2.5,
                   shadow: false,
                   isSelected: false,
                   baseColor: Colors.transparent,
