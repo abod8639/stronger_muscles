@@ -20,7 +20,6 @@ class CartItemDetails extends StatelessWidget {
     final size = item.selectedSize;
     final productName = item.product.getLocalizedName(locale: l10n.localeName);
 
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -51,7 +50,6 @@ class CartItemDetails extends StatelessWidget {
           const SizedBox(height: AppDimens.spacingSm),
           if (size != null && size.isNotEmpty)
             _VariantChip(label: '${l10n.size}: $size'),
-            
         ],
       ],
     );
