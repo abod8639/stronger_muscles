@@ -94,8 +94,17 @@ class ProductModel with _$ProductModel {
 
   const ProductModel._(); // Needed for custom getters
 
-  factory ProductModel.fromJson(Map<String, dynamic> json) =>
-      _$ProductModelFromJson(json);
+  static final Expando<int> _orderExpando = Expando<int>();
+  int get displayOrder => _orderExpando[this] ?? 0;
+  set displayOrder(int value) => _orderExpando[this] = value;
+
+  factory ProductModel.fromJson(Map<String, dynamic> json) {
+    final model = _$ProductModelFromJson(json);
+    if (json.containsKey('display_order')) {
+      model.displayOrder = (json['display_order'] as num?)?.toInt() ?? 0;
+    }
+    return model;
+  }
 
   /// Get the product name in the specified locale
   String getLocalizedName({String locale = 'en'}) {
@@ -217,48 +226,54 @@ class ProductModel with _$ProductModel {
     countryOfOrigin: countryOfOrigin,
     usageInstructions: usageInstructions,
     warnings: warnings,
+    displayOrder: displayOrder,
   );
 
-  static ProductModel fromEntity(ProductEntity entity) => ProductModel(
-    id: entity.id,
-    name: entity.name != null ? LocalizedString.fromEntity(entity.name!) : null,
-    description: entity.description != null
-        ? LocalizedString.fromEntity(entity.description!)
-        : null,
-    brand: entity.brand,
-    category: entity.category != null
-        ? ProductCategory.fromEntity(entity.category!)
-        : null,
-    imageUrls: entity.imageUrls.map((i) => ImageUrl.fromEntity(i)).toList(),
-    hasVariants: entity.hasVariants,
-    price: entity.price,
-    discountPrice: entity.discountPrice,
-    stockQuantity: entity.stockQuantity,
-    averageRating: entity.averageRating,
-    reviewCount: entity.reviewCount,
-    servingSize: entity.servingSize,
-    servingsPerContainer: entity.servingsPerContainer,
-    nutritionFacts: entity.nutritionFacts,
-    flavors: entity.flavors,
-    productSizes: entity.productSizes
-        .map((s) => ProductSize.fromEntity(s))
-        .toList(),
-    size: entity.size,
-    tags: entity.tags,
-    weight: entity.weight,
-    isActive: entity.isActive,
-    isBackgroundWhite: entity.isBackgroundWhite,
-    featured: entity.featured,
-    newArrival: entity.newArrival,
-    bestSeller: entity.bestSeller,
-    sku: entity.sku,
-    totalSales: entity.totalSales,
-    createdAt: entity.createdAt,
-    updatedAt: entity.updatedAt,
-    ingredients: entity.ingredients,
-    manufacturer: entity.manufacturer,
-    countryOfOrigin: entity.countryOfOrigin,
-    usageInstructions: entity.usageInstructions,
-    warnings: entity.warnings,
-  );
+  static ProductModel fromEntity(ProductEntity entity) {
+    final model = ProductModel(
+      id: entity.id,
+      name:
+          entity.name != null ? LocalizedString.fromEntity(entity.name!) : null,
+      description: entity.description != null
+          ? LocalizedString.fromEntity(entity.description!)
+          : null,
+      brand: entity.brand,
+      category: entity.category != null
+          ? ProductCategory.fromEntity(entity.category!)
+          : null,
+      imageUrls: entity.imageUrls.map((i) => ImageUrl.fromEntity(i)).toList(),
+      hasVariants: entity.hasVariants,
+      price: entity.price,
+      discountPrice: entity.discountPrice,
+      stockQuantity: entity.stockQuantity,
+      averageRating: entity.averageRating,
+      reviewCount: entity.reviewCount,
+      servingSize: entity.servingSize,
+      servingsPerContainer: entity.servingsPerContainer,
+      nutritionFacts: entity.nutritionFacts,
+      flavors: entity.flavors,
+      productSizes: entity.productSizes
+          .map((s) => ProductSize.fromEntity(s))
+          .toList(),
+      size: entity.size,
+      tags: entity.tags,
+      weight: entity.weight,
+      isActive: entity.isActive,
+      isBackgroundWhite: entity.isBackgroundWhite,
+      featured: entity.featured,
+      newArrival: entity.newArrival,
+      bestSeller: entity.bestSeller,
+      sku: entity.sku,
+      totalSales: entity.totalSales,
+      createdAt: entity.createdAt,
+      updatedAt: entity.updatedAt,
+      ingredients: entity.ingredients,
+      manufacturer: entity.manufacturer,
+      countryOfOrigin: entity.countryOfOrigin,
+      usageInstructions: entity.usageInstructions,
+      warnings: entity.warnings,
+    );
+    model.displayOrder = entity.displayOrder;
+    return model;
+  }
 }

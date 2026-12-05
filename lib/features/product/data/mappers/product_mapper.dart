@@ -48,6 +48,7 @@ extension ProductModelMapper on ProductModel {
     countryOfOrigin: countryOfOrigin,
     usageInstructions: usageInstructions,
     warnings: warnings,
+    displayOrder: displayOrder,
   );
 }
 

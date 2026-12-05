@@ -42,6 +42,9 @@ class ProductLocalDataSource {
     }
 
     if (categoryId != null && categoryId.isNotEmpty) {
+      if (categoryId == 'offers') {
+        return products.where((p) => p.hasDiscount).toList();
+      }
       return products.where((p) => p.categoryId == categoryId).toList();
     }
     return products;

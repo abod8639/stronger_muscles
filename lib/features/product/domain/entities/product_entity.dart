@@ -40,6 +40,7 @@ class ProductEntity {
   final String? countryOfOrigin;
   final String? usageInstructions;
   final List<String> warnings;
+  final int displayOrder;
 
   const ProductEntity({
     required this.id,
@@ -76,6 +77,7 @@ class ProductEntity {
     this.countryOfOrigin,
     this.usageInstructions,
     this.warnings = const [],
+    this.displayOrder = 0,
   });
 
   /// Get the product name in the specified locale
@@ -202,6 +204,7 @@ class ProductEntity {
     String? countryOfOrigin,
     String? usageInstructions,
     List<String>? warnings,
+    int? displayOrder,
   }) {
     return ProductEntity(
       id: id ?? this.id,
@@ -238,6 +241,7 @@ class ProductEntity {
       countryOfOrigin: countryOfOrigin ?? this.countryOfOrigin,
       usageInstructions: usageInstructions ?? this.usageInstructions,
       warnings: warnings ?? this.warnings,
+      displayOrder: displayOrder ?? this.displayOrder,
     );
   }
 

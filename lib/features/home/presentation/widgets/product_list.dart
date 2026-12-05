@@ -77,14 +77,19 @@ class ProductList extends ConsumerWidget {
         );
 
         if (products.isEmpty) {
+          final isOffers = _selectedCategoryId(ref) == 'offers';
           return isSwitching
               ? const ProductGridSkeleton(itemCount: 6)
               : SliverToBoxAdapter(
                   child: AppEmptyState(
                     fillHeight: false,
-                    icon: Icons.inventory_2_outlined,
-                    title:
-                        l10n?.noProductsFound ?? 'لا توجد منتجات متوفرة حالياً',
+                    icon: isOffers
+                        ? Icons.local_offer_outlined
+                        : Icons.inventory_2_outlined,
+                    title: isOffers
+                        ? (l10n?.noOffersFound ?? 'لا توجد عروض متوفرة حالياً')
+                        : (l10n?.noProductsFound ??
+                            'لا توجد منتجات متوفرة حالياً'),
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppDimens.spacingXl,
                       vertical: 48.0,
