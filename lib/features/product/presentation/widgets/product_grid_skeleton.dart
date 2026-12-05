@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/features/product/presentation/widgets/app_product_grid.dart';
 import 'package:stronger_muscles/core/components/app_shimmer.dart';
 import 'package:stronger_muscles/core/theme/theme.dart';

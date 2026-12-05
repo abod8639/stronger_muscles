@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/constants/app_colors.dart';
 
 /// Reusable horizontal step progress tracker for order tracking, multi-step forms,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/theme/theme.dart';
 
 /// Animated shimmer for loading skeletons. Wrap a skeleton layout once and use

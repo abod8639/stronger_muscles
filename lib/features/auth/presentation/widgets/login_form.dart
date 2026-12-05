@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/components/components.dart';
 import 'package:stronger_muscles/features/auth/presentation/widgets/auth_fields.dart';
 import 'package:stronger_muscles/features/auth/presentation/widgets/auth_submit_actions.dart';

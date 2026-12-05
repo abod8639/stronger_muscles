@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reusable text widget that highlights matching portions of [text]
 /// based on the provided [query].

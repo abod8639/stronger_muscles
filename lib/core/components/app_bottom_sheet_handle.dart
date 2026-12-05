@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/theme/app_radius.dart';
 
 /// A reusable drag handle indicator for modal bottom sheets.

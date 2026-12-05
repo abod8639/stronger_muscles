@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stronger_muscles/features/product/presentation/widgets/app_product_grid.dart';
 import 'package:stronger_muscles/features/product/domain/entities/localized_string_entity.dart';

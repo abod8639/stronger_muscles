@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/constants/app_colors.dart';
 import 'package:stronger_muscles/features/help_support/domain/entities/faq_entity.dart';
 import 'package:stronger_muscles/features/help_support/domain/entities/support_ticket_entity.dart';

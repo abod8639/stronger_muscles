@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/components/app_badge.dart';
 import 'package:stronger_muscles/core/components/app_dots_indicator.dart';
 import 'package:stronger_muscles/core/components/app_network_image.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Data Transfer Object representing a payment method.
 /// Pure DTO, strictly decoupled from Domain Layer Entities.
