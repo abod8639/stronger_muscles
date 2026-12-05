@@ -108,6 +108,7 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   List<SelectionsModel> getDefaultShortcuts(String langCode) {
     return const [
       SelectionsModel(id: '', label: 'categoryHome', iconKey: 'home'),
+      SelectionsModel(id: 'offers', label: 'categoryOffers', iconKey: 'offers'),
       SelectionsModel(
         id: 'protein',
         label: 'categoryProtein',
