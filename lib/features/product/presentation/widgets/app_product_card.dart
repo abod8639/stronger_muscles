@@ -72,9 +72,7 @@ class _AppProductCardState extends State<AppProductCard>
     final isOutOfStock = !product.isInStock;
     final locale = Localizations.localeOf(context).languageCode;
     final hasBadges =
-        product.newArrival ||
-        product.bestSeller ||
-        product.featured;
+        product.newArrival || product.bestSeller || product.featured;
 
     return AppCard(
       padding: EdgeInsets.zero,
@@ -169,7 +167,7 @@ class _ProductTitle extends StatelessWidget {
     required this.name,
     required this.description,
     this.query,
-    required this. showBadges ,
+    required this.showBadges,
   });
 
   @override
@@ -193,7 +191,7 @@ class _ProductTitle extends StatelessWidget {
           const SizedBox(height: 2.0),
           Text(
             description,
-            maxLines: showBadges ? 1 :3,
+            maxLines: showBadges ? 1 : 3,
             overflow: TextOverflow.ellipsis,
             style: textTheme.bodySmall?.copyWith(
               color: context.colorScheme.onSurfaceVariant.withValues(

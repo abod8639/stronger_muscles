@@ -69,12 +69,12 @@ class ProductBadges extends StatelessWidget {
     this.alignment = WrapAlignment.start,
     this.textColor,
     this.maxBadges,
-  })  : hasDiscount = product.hasDiscount,
-        discountPercentage = product.discountPercentage,
-        newArrival = product.newArrival,
-        bestSeller = product.bestSeller,
-        featured = product.featured,
-        stockQuantity = product.stockQuantity;
+  }) : hasDiscount = product.hasDiscount,
+       discountPercentage = product.discountPercentage,
+       newArrival = product.newArrival,
+       bestSeller = product.bestSeller,
+       featured = product.featured,
+       stockQuantity = product.stockQuantity;
 
   /// Instantiates [ProductBadges] from a data layer [ProductModel].
   ProductBadges.fromModel({
@@ -92,12 +92,12 @@ class ProductBadges extends StatelessWidget {
     this.alignment = WrapAlignment.start,
     this.textColor,
     this.maxBadges,
-  })  : hasDiscount = model.hasDiscount,
-        discountPercentage = model.discountPercentage,
-        newArrival = model.newArrival,
-        bestSeller = model.bestSeller,
-        featured = model.featured,
-        stockQuantity = model.stockQuantity;
+  }) : hasDiscount = model.hasDiscount,
+       discountPercentage = model.discountPercentage,
+       newArrival = model.newArrival,
+       bestSeller = model.bestSeller,
+       featured = model.featured,
+       stockQuantity = model.stockQuantity;
 
   /// Checks whether a given [ProductEntity] has any badges to display.
   static bool hasAnyBadge(ProductEntity product, {bool checkStock = true}) {
@@ -134,25 +134,25 @@ class ProductBadges extends StatelessWidget {
         textColor ?? Theme.of(context).colorScheme.onPrimary;
 
     final badges = <Widget>[
-      if (showDiscount&& hasDiscount && discountPercentage > 0)
+      if (showDiscount && hasDiscount && discountPercentage > 0)
         _buildBadge(
           label: '${discountPercentage.toInt()}% ${l10n.percentOff}',
           color: AppColors.error,
           textColor: effectiveTextColor,
         ),
-      if (showNew&&newArrival)
+      if (showNew && newArrival)
         _buildBadge(
           label: l10n.newArrival,
           color: AppColors.success,
           textColor: effectiveTextColor,
         ),
-      if (showBestSeller&&bestSeller)
+      if (showBestSeller && bestSeller)
         _buildBadge(
           label: l10n.bestSeller,
           color: AppColors.warning,
           textColor: effectiveTextColor,
         ),
-      if (showFeatured&&featured)
+      if (showFeatured && featured)
         _buildBadge(
           label: l10n.featured,
           color: AppColors.primary,
@@ -168,8 +168,9 @@ class ProductBadges extends StatelessWidget {
 
     if (badges.isEmpty) return const SizedBox.shrink();
 
-    final displayedBadges =
-        maxBadges != null ? badges.take(maxBadges!).toList() : badges;
+    final displayedBadges = maxBadges != null
+        ? badges.take(maxBadges!).toList()
+        : badges;
 
     return Wrap(
       direction: direction,

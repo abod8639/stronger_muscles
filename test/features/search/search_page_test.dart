@@ -57,9 +57,9 @@ class _DynamicProductSearchController extends ProductSearchController {
     this.initialProducts, {
     bool initialHasSearched = false,
     String? initialBrand,
-  })  : _searched = initialHasSearched,
-        _brand = initialBrand,
-        _query = initialBrand ?? '';
+  }) : _searched = initialHasSearched,
+       _brand = initialBrand,
+       _query = initialBrand ?? '';
 
   @override
   bool get hasSearched => _searched;
@@ -175,48 +175,49 @@ void main() {
       expect(find.textContaining('Optimum Nutrition'), findsWidgets);
     });
 
-    testWidgets('removes brand chip and updates UI when delete icon is pressed', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            productSearchControllerProvider.overrideWith(
-              () => _DynamicProductSearchController(
-                [sampleProduct],
-                initialHasSearched: true,
-                initialBrand: 'Optimum Nutrition',
+    testWidgets(
+      'removes brand chip and updates UI when delete icon is pressed',
+      (tester) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              productSearchControllerProvider.overrideWith(
+                () => _DynamicProductSearchController(
+                  [sampleProduct],
+                  initialHasSearched: true,
+                  initialBrand: 'Optimum Nutrition',
+                ),
               ),
+              searchHistoryProvider.overrideWith(() => _FakeSearchHistory()),
+              homeControllerProvider.overrideWith(() => _FakeHomeController()),
+            ],
+            child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: SearchPage(),
             ),
-            searchHistoryProvider.overrideWith(() => _FakeSearchHistory()),
-            homeControllerProvider.overrideWith(() => _FakeHomeController()),
-          ],
-          child: const MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: SearchPage(),
           ),
-        ),
-      );
+        );
 
-      await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
 
-      expect(find.byType(InputChip), findsOneWidget);
-      expect(find.textContaining('Optimum Nutrition'), findsWidgets);
+        expect(find.byType(InputChip), findsOneWidget);
+        expect(find.textContaining('Optimum Nutrition'), findsWidgets);
 
-      // Tap delete icon on InputChip
-      final deleteBtn = find.descendant(
-        of: find.byType(InputChip),
-        matching: find.byType(InkWell),
-      );
-      if (deleteBtn.evaluate().isNotEmpty) {
-        await tester.tap(deleteBtn.last);
-      } else {
-        await tester.tap(find.byType(InputChip));
-      }
-      await tester.pumpAndSettle();
+        // Tap delete icon on InputChip
+        final deleteBtn = find.descendant(
+          of: find.byType(InputChip),
+          matching: find.byType(InkWell),
+        );
+        if (deleteBtn.evaluate().isNotEmpty) {
+          await tester.tap(deleteBtn.last);
+        } else {
+          await tester.tap(find.byType(InputChip));
+        }
+        await tester.pumpAndSettle();
 
-      expect(find.byType(InputChip), findsNothing);
-    });
+        expect(find.byType(InputChip), findsNothing);
+      },
+    );
   });
 }

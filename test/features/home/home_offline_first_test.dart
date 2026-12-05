@@ -183,16 +183,15 @@ void main() {
         final result = await homeRepository.getHomeShortcuts(langCode: 'ar');
 
         expect(result.isRight(), isTrue);
-        result.fold(
-          (failure) => fail('Expected shortcuts, got: $failure'),
-          (shortcuts) {
-            expect(shortcuts.length, greaterThanOrEqualTo(2));
-            expect(shortcuts[0].id, '');
-            expect(shortcuts[0].label, 'categoryHome');
-            expect(shortcuts[1].id, 'offers');
-            expect(shortcuts[1].label, 'categoryOffers');
-          },
-        );
+        result.fold((failure) => fail('Expected shortcuts, got: $failure'), (
+          shortcuts,
+        ) {
+          expect(shortcuts.length, greaterThanOrEqualTo(2));
+          expect(shortcuts[0].id, '');
+          expect(shortcuts[0].label, 'categoryHome');
+          expect(shortcuts[1].id, 'offers');
+          expect(shortcuts[1].label, 'categoryOffers');
+        });
       },
     );
 
@@ -224,14 +223,13 @@ void main() {
         );
 
         expect(result.isRight(), isTrue);
-        result.fold(
-          (failure) => fail('Expected offers, got: $failure'),
-          (products) {
-            expect(products.length, 1);
-            expect(products.first.id, 'prod-discount');
-            expect(products.first.hasDiscount, isTrue);
-          },
-        );
+        result.fold((failure) => fail('Expected offers, got: $failure'), (
+          products,
+        ) {
+          expect(products.length, 1);
+          expect(products.first.id, 'prod-discount');
+          expect(products.first.hasDiscount, isTrue);
+        });
       },
     );
 

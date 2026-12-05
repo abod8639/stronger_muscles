@@ -138,8 +138,9 @@ class _ProductSearchAutocompleteState
     // Synchronize text field when search query changes externally (e.g. brand tap, clear, promo).
     // NEVER overwrite while the user is actively typing in the focused field!
     ref.listen(productSearchControllerProvider, (prev, next) {
-      final query =
-          ref.read(productSearchControllerProvider.notifier).searchQuery;
+      final query = ref
+          .read(productSearchControllerProvider.notifier)
+          .searchQuery;
       if (!_focusNode.hasFocus || query.isEmpty) {
         if (_textController.text != query) {
           _textController.text = query;

@@ -232,8 +232,9 @@ class ProductModel with _$ProductModel {
   static ProductModel fromEntity(ProductEntity entity) {
     final model = ProductModel(
       id: entity.id,
-      name:
-          entity.name != null ? LocalizedString.fromEntity(entity.name!) : null,
+      name: entity.name != null
+          ? LocalizedString.fromEntity(entity.name!)
+          : null,
       description: entity.description != null
           ? LocalizedString.fromEntity(entity.description!)
           : null,

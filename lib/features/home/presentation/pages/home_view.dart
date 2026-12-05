@@ -21,14 +21,15 @@ class HomeView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedIndex = ref.watch(selectedCategoryIndexProvider);
-    final sections =
-        ref.watch(categoriesSectionsControllerProvider).valueOrNull;
+    final sections = ref
+        .watch(categoriesSectionsControllerProvider)
+        .valueOrNull;
     final selectedSectionId =
         (sections != null &&
-                selectedIndex >= 0 &&
-                selectedIndex < sections.length)
-            ? sections[selectedIndex].id
-            : '';
+            selectedIndex >= 0 &&
+            selectedIndex < sections.length)
+        ? sections[selectedIndex].id
+        : '';
     final isHomeSelected = selectedIndex == 0;
     final isOffersSelected = selectedSectionId == 'offers';
     final l10n = AppLocalizations.of(context);

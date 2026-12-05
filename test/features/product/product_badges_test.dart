@@ -81,18 +81,19 @@ void main() {
       expect(find.byType(AppBadge), findsNWidgets(2));
     });
 
-    testWidgets('renders out of stock badge when stock <= 0 and showOutOfStock is true', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        _buildWrapper(
-          const ProductBadges(stockQuantity: 0, showOutOfStock: true),
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'renders out of stock badge when stock <= 0 and showOutOfStock is true',
+      (tester) async {
+        await tester.pumpWidget(
+          _buildWrapper(
+            const ProductBadges(stockQuantity: 0, showOutOfStock: true),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.byType(AppBadge), findsOneWidget);
-    });
+        expect(find.byType(AppBadge), findsOneWidget);
+      },
+    );
 
     testWidgets('hides out of stock badge when showOutOfStock is false', (
       tester,
@@ -127,7 +128,9 @@ void main() {
       expect(ProductBadges.hasAnyBadge(entity), isTrue);
     });
 
-    testWidgets('instantiates correctly from data ProductModel', (tester) async {
+    testWidgets('instantiates correctly from data ProductModel', (
+      tester,
+    ) async {
       const model = ProductModel(
         id: '2',
         price: 200,
@@ -146,4 +149,3 @@ void main() {
     });
   });
 }
-
