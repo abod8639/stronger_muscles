@@ -446,6 +446,18 @@ abstract class AppLocalizations {
   /// **'Special Offer!'**
   String get specialOffer;
 
+  /// No description provided for @specialOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Special Offers & Discounts'**
+  String get specialOffers;
+
+  /// No description provided for @noOffersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers available right now'**
+  String get noOffersFound;
+
   /// No description provided for @getDiscount.
   ///
   /// In en, this message translates to:
@@ -463,6 +475,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get categoryHome;
+
+  /// No description provided for @categoryOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get categoryOffers;
 
   /// No description provided for @categoryProtein.
   ///

@@ -185,6 +185,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get specialOffer => 'Special Offer!';
 
   @override
+  String get specialOffers => 'Special Offers & Discounts';
+
+  @override
+  String get noOffersFound => 'No offers available right now';
+
+  @override
   String get getDiscount => 'Get 20% off on all products';
 
   @override
@@ -192,6 +198,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryHome => 'Home';
+
+  @override
+  String get categoryOffers => 'Offers';
 
   @override
   String get categoryProtein => 'Protein';

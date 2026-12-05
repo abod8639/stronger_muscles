@@ -185,6 +185,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get specialOffer => 'عرض خاص!';
 
   @override
+  String get specialOffers => 'أقوى العروض والخصومات';
+
+  @override
+  String get noOffersFound => 'لا توجد عروض متوفرة حالياً';
+
+  @override
   String get getDiscount => 'احصل على خصم 20% على جميع المنتجات';
 
   @override
@@ -192,6 +198,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get categoryHome => 'الرئيسية';
+
+  @override
+  String get categoryOffers => 'العروض';
 
   @override
   String get categoryProtein => 'بروتين';
