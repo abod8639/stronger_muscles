@@ -99,9 +99,7 @@ class CartQuantityControls extends ConsumerWidget {
 
     final quantityBadge = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-      decoration: BoxDecoration(
-        borderRadius: AppRadius.allXs,
-      ),
+      decoration: BoxDecoration(borderRadius: AppRadius.allXs),
       child: Text(
         item.quantity.toString(),
         style: theme.textTheme.titleMedium?.copyWith(
