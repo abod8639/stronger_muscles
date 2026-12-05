@@ -12,6 +12,8 @@ extension SelectionEntityUiX on SelectionEntity {
     if (l10n == null) return label;
     return switch (label) {
       'categoryHome' => l10n.categoryHome,
+      'categoryOffers' => l10n.categoryOffers,
+      'offers' => l10n.categoryOffers,
       'categoryProtein' => l10n.categoryProtein,
       'categoryAmino' => l10n.categoryAmino,
       'categoryVitamins' => l10n.categoryVitamins,
@@ -36,6 +38,10 @@ class SelectionUiMapper {
       '': Icons.home,
       'home': Icons.home,
       'categoryhome': Icons.home,
+      'offers': Icons.local_offer,
+      'offer': Icons.local_offer,
+      'categoryoffers': Icons.local_offer,
+      'discount': Icons.local_offer,
       'protein': Icons.fitness_center,
       'creatine': Icons.cookie_outlined,
       'amino': Icons.local_drink,
