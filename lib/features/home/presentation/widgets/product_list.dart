@@ -89,7 +89,7 @@ class ProductList extends ConsumerWidget {
                     title: isOffers
                         ? (l10n?.noOffersFound ?? 'لا توجد عروض متوفرة حالياً')
                         : (l10n?.noProductsFound ??
-                            'لا توجد منتجات متوفرة حالياً'),
+                              'لا توجد منتجات متوفرة حالياً'),
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppDimens.spacingXl,
                       vertical: 48.0,
