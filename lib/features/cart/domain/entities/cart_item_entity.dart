@@ -64,7 +64,13 @@ class CartItemEntity {
           selectedFlavorImage == other.selectedFlavorImage;
 
   @override
-  int get hashCode => Object.hash(id, quantity, selectedFlavor, selectedSize, selectedFlavorImage);
+  int get hashCode => Object.hash(
+    id,
+    quantity,
+    selectedFlavor,
+    selectedSize,
+    selectedFlavorImage,
+  );
 
   @override
   String toString() =>
