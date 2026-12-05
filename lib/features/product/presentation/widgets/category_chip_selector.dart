@@ -31,6 +31,7 @@ class CategoryChipSelector extends ConsumerWidget {
 
         final names = {
           '': l10n?.allCategories ?? 'All',
+          'offers': l10n?.categoryOffers ?? 'Offers',
           for (final category in categories)
             category.id: category.getLocalizedName(locale: locale),
         };

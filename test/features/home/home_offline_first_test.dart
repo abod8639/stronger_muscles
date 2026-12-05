@@ -178,6 +178,64 @@ void main() {
     );
 
     test(
+      'getHomeShortcuts includes Home and Offers as leading sections',
+      () async {
+        final result = await homeRepository.getHomeShortcuts(langCode: 'ar');
+
+        expect(result.isRight(), isTrue);
+        result.fold(
+          (failure) => fail('Expected shortcuts, got: $failure'),
+          (shortcuts) {
+            expect(shortcuts.length, greaterThanOrEqualTo(2));
+            expect(shortcuts[0].id, '');
+            expect(shortcuts[0].label, 'categoryHome');
+            expect(shortcuts[1].id, 'offers');
+            expect(shortcuts[1].label, 'categoryOffers');
+          },
+        );
+      },
+    );
+
+    test(
+      'getHomeProducts returns only products with discounts when categoryId is offers offline',
+      () async {
+        const discountedProduct = ProductModel(
+          id: 'prod-discount',
+          name: LocalizedString(ar: 'منتج مخفض', en: 'Discounted Product'),
+          price: 100.0,
+          discountPrice: 80.0,
+        );
+        const regularProduct = ProductModel(
+          id: 'prod-regular',
+          name: LocalizedString(ar: 'منتج عادي', en: 'Regular Product'),
+          price: 50.0,
+        );
+
+        await homeLocalDataSource.cacheProducts([
+          discountedProduct,
+          regularProduct,
+        ]);
+
+        fakeRemoteDataSource.errorToThrow = const NetworkFailure();
+
+        final result = await homeRepository.getHomeProducts(
+          categoryId: 'offers',
+          page: 1,
+        );
+
+        expect(result.isRight(), isTrue);
+        result.fold(
+          (failure) => fail('Expected offers, got: $failure'),
+          (products) {
+            expect(products.length, 1);
+            expect(products.first.id, 'prod-discount');
+            expect(products.first.hasDiscount, isTrue);
+          },
+        );
+      },
+    );
+
+    test(
       'getHomeProducts returns fresh remote products when online and updates cache',
       () async {
         await homeLocalDataSource.cacheProducts([testProduct]);
