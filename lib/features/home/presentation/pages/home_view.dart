@@ -20,7 +20,17 @@ class HomeView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isAllSelected = ref.watch(selectedCategoryIndexProvider) == 0;
+    final selectedIndex = ref.watch(selectedCategoryIndexProvider);
+    final sections =
+        ref.watch(categoriesSectionsControllerProvider).valueOrNull;
+    final selectedSectionId =
+        (sections != null &&
+                selectedIndex >= 0 &&
+                selectedIndex < sections.length)
+            ? sections[selectedIndex].id
+            : '';
+    final isHomeSelected = selectedIndex == 0;
+    final isOffersSelected = selectedSectionId == 'offers';
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
@@ -39,7 +49,7 @@ class HomeView extends ConsumerWidget {
                 slivers: [
                   const SearchBar(),
                   const SliverToBoxAdapter(child: CategoriesShortcutsRow()),
-                  if (isAllSelected) ...[
+                  if (isHomeSelected) ...[
                     const SliverToBoxAdapter(child: PromoBanner()),
                     SliverToBoxAdapter(
                       child: AppSectionTitle(
@@ -47,6 +57,22 @@ class HomeView extends ConsumerWidget {
                             l10n?.mostPopularOffers ?? 'الأكثر طلباً والعروض',
                         actionText: l10n?.seeAll ?? 'عرض الكل',
                         onActionTap: () => context.push(AppRoutes.products),
+                        padding: const EdgeInsets.fromLTRB(
+                          AppDimens.spacingLg,
+                          AppDimens.spacingMd,
+                          AppDimens.spacingSm,
+                          AppDimens.spacingSm,
+                        ),
+                      ),
+                    ),
+                  ] else if (isOffersSelected) ...[
+                    const SliverToBoxAdapter(child: PromoBanner()),
+                    SliverToBoxAdapter(
+                      child: AppSectionTitle(
+                        title: l10n?.specialOffers ?? 'أقوى العروض والخصومات',
+                        actionText: l10n?.seeAll ?? 'عرض الكل',
+                        onActionTap: () =>
+                            context.push(AppRoutes.products, extra: 'offers'),
                         padding: const EdgeInsets.fromLTRB(
                           AppDimens.spacingLg,
                           AppDimens.spacingMd,

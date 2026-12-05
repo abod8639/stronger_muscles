@@ -34,6 +34,11 @@ class HomeRepositoryImpl implements HomeRepository {
               label: 'categoryHome',
               iconKey: 'home',
             ),
+            const SelectionEntity(
+              id: 'offers',
+              label: 'categoryOffers',
+              iconKey: 'offers',
+            ),
             ...remoteCategories.map((c) => c.toEntity()),
           ];
         }
@@ -47,6 +52,11 @@ class HomeRepositoryImpl implements HomeRepository {
               id: '',
               label: 'categoryHome',
               iconKey: 'home',
+            ),
+            const SelectionEntity(
+              id: 'offers',
+              label: 'categoryOffers',
+              iconKey: 'offers',
             ),
             ...cached.map((c) => c.toEntity()),
           ];
@@ -64,6 +74,11 @@ class HomeRepositoryImpl implements HomeRepository {
               id: '',
               label: 'categoryHome',
               iconKey: 'home',
+            ),
+            const SelectionEntity(
+              id: 'offers',
+              label: 'categoryOffers',
+              iconKey: 'offers',
             ),
             ...cached.map((c) => c.toEntity()),
           ];
@@ -116,6 +131,10 @@ class HomeRepositoryImpl implements HomeRepository {
         if (allCached.isNotEmpty) {
           if (categoryId == null || categoryId.isEmpty) {
             return allCached.map((p) => p.toEntity()).toList();
+          }
+          if (categoryId == 'offers') {
+            final discounted = allCached.where((p) => p.hasDiscount).toList();
+            return discounted.map((p) => p.toEntity()).toList();
           }
           // Filter from all cached products if category-specific fetch didn't find any
           final filtered = allCached
