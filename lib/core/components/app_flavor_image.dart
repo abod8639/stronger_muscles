@@ -150,7 +150,8 @@ class AppFlavorImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final validImageUrl = (details.image.isNotEmpty &&
+    final validImageUrl =
+        (details.image.isNotEmpty &&
             details.image != 'null' &&
             (details.image.startsWith('http://') ||
                 details.image.startsWith('https://')))
@@ -167,9 +168,7 @@ class AppFlavorImage extends StatelessWidget {
           color: isSelected ? AppColors.primary : Colors.transparent,
           width: 2,
         ),
-        boxShadow: isSelected
-            ? AppShadows.topBar (baseColor)
-            : const [],
+        boxShadow: isSelected ? AppShadows.topBar(baseColor) : const [],
         image: DecorationImage(
           image: CachedNetworkImageProvider(
             validImageUrl,
