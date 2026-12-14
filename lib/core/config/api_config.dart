@@ -9,7 +9,7 @@ class ApiConfig {
       }
     }
     const String port = '8080';
-    const String ip = '192.168.1.17';
+    const String ip = '192.168.1.5';
 
     return 'http://$ip:$port/api/v1';
   }
@@ -25,7 +25,7 @@ class ApiConfig {
         } catch (_) {}
       }
     }
-    return '192.168.1.17';
+    return '192.168.1.5';
   }
 
   static const int wsPort = 8085;
