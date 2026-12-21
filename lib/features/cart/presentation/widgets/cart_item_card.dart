@@ -67,7 +67,7 @@ class CartItemCard extends StatelessWidget {
                   memCacheHeight: cacheSize,
                 ),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 8),
               if (flavorDetails != null)
                 FlavorImage(
                   width: _imageSize,
