@@ -7,8 +7,8 @@ class SelectionsModel {
 
   const SelectionsModel({required this.id, required this.label, this.iconKey});
 
-  /// Robust, fault-tolerant JSON parser with null safety and type fallback.
-  factory SelectionsModel.fromJson(dynamic json) {
+  /// Robust, fault-tolerant JSON parser with null safety, locale awareness, and type fallback.
+  factory SelectionsModel.fromJson(dynamic json, {String langCode = 'ar'}) {
     if (json is! Map) {
       return const SelectionsModel(id: '', label: '', iconKey: 'home');
     }
@@ -20,22 +20,37 @@ class SelectionsModel {
         '';
 
     // Label can be a direct String, or a localized map ({'ar': ..., 'en': ...})
-    String safeLabel = '';
     final rawLabel = json['label'] ?? json['name'] ?? json['title'];
-    if (rawLabel is Map) {
-      safeLabel =
-          rawLabel['ar']?.toString() ??
-          rawLabel['en']?.toString() ??
-          rawLabel.values.firstOrNull?.toString() ??
-          '';
-    } else if (rawLabel != null) {
-      safeLabel = rawLabel.toString();
-    }
+    final safeLabel = _extractLabel(rawLabel, langCode);
 
     final safeIconKey =
         json['icon']?.toString() ?? json['iconKey']?.toString() ?? safeId;
 
     return SelectionsModel(id: safeId, label: safeLabel, iconKey: safeIconKey);
+  }
+
+  static String _extractLabel(dynamic rawLabel, String langCode) {
+    if (rawLabel is Map) {
+      final normalizedLang = langCode.trim().toLowerCase();
+      final fallbackLang = normalizedLang == 'en' ? 'ar' : 'en';
+
+      for (final key in [normalizedLang, fallbackLang, 'en', 'ar']) {
+        final candidate = rawLabel[key]?.toString().trim();
+        if (candidate != null && candidate.isNotEmpty) {
+          return candidate;
+        }
+      }
+
+      for (final value in rawLabel.values) {
+        final candidate = value?.toString().trim();
+        if (candidate != null && candidate.isNotEmpty) {
+          return candidate;
+        }
+      }
+      return '';
+    }
+
+    return rawLabel?.toString() ?? '';
   }
 
   Map<String, dynamic> toJson() => {
@@ -45,7 +60,10 @@ class SelectionsModel {
   };
 
   /// Safely converts a dynamic response into a typed List of [SelectionsModel].
-  static List<SelectionsModel> fromJsonList(dynamic data) {
+  static List<SelectionsModel> fromJsonList(
+    dynamic data, {
+    String langCode = 'ar',
+  }) {
     if (data == null) return const [];
 
     List<dynamic> rawList = const [];
@@ -62,7 +80,7 @@ class SelectionsModel {
     for (final item in rawList) {
       if (item is Map) {
         try {
-          results.add(SelectionsModel.fromJson(item));
+          results.add(SelectionsModel.fromJson(item, langCode: langCode));
         } catch (_) {
           // Skip corrupt records defensively
         }

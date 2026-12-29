@@ -8,6 +8,9 @@ import 'package:stronger_muscles/features/product/product_feature.dart';
 
 /// Top-level isolate function for processing raw category JSON data without UI thread jank.
 List<SelectionsModel> parseCategoriesIsolate(dynamic data) {
+  if (data is ({dynamic payload, String langCode})) {
+    return SelectionsModel.fromJsonList(data.payload, langCode: data.langCode);
+  }
   return SelectionsModel.fromJsonList(data);
 }
 
@@ -43,7 +46,10 @@ List<ProductModel> parseProductsIsolate(dynamic data) {
 
 /// Remote data source contract for Home feature.
 abstract class HomeRemoteDataSource {
-  Future<List<SelectionsModel>> getCategories({CancelToken? cancelToken});
+  Future<List<SelectionsModel>> getCategories({
+    String langCode = 'ar',
+    CancelToken? cancelToken,
+  });
 
   Future<List<ProductModel>> getProducts({
     String? categoryId,
@@ -63,6 +69,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
   @override
   Future<List<SelectionsModel>> getCategories({
+    String langCode = 'ar',
     CancelToken? cancelToken,
   }) async {
     try {
@@ -72,8 +79,8 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         timeout: _networkTimeout,
       );
 
-      // Offload JSON decoding and category models mapping to background isolate
-      return await compute(parseCategoriesIsolate, response.data);
+      // Parse small category list directly with the active locale (avoids isolate overhead)
+      return SelectionsModel.fromJsonList(response.data, langCode: langCode);
     } on DioException catch (e, st) {
       throw NetworkErrorHandler.handleDioError(e, st);
     } catch (e, st) {
