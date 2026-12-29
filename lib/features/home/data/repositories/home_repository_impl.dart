@@ -23,10 +23,17 @@ class HomeRepositoryImpl implements HomeRepository {
   }) async {
     return NetworkErrorHandler.execute<List<SelectionEntity>>(() async {
       try {
-        final remoteCategories = await _remoteDataSource.getCategories();
+        final remoteCategories = await _remoteDataSource.getCategories(
+          langCode: langCode,
+        );
 
         if (remoteCategories.isNotEmpty) {
-          unawaited(_localDataSource.cacheShortcuts(remoteCategories));
+          unawaited(
+            _localDataSource.cacheShortcuts(
+              remoteCategories,
+              langCode: langCode,
+            ),
+          );
 
           return [
             const SelectionEntity(
@@ -45,7 +52,9 @@ class HomeRepositoryImpl implements HomeRepository {
       } on Failure catch (failure) {
         if (failure is CancelFailure) rethrow;
 
-        final cached = await _localDataSource.getCachedShortcuts();
+        final cached = await _localDataSource.getCachedShortcuts(
+          langCode: langCode,
+        );
         if (cached.isNotEmpty) {
           return [
             const SelectionEntity(
@@ -67,7 +76,9 @@ class HomeRepositoryImpl implements HomeRepository {
             .map((c) => c.toEntity())
             .toList();
       } catch (_) {
-        final cached = await _localDataSource.getCachedShortcuts();
+        final cached = await _localDataSource.getCachedShortcuts(
+          langCode: langCode,
+        );
         if (cached.isNotEmpty) {
           return [
             const SelectionEntity(

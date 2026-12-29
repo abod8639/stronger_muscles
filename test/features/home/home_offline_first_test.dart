@@ -20,6 +20,7 @@ class FakeHomeRemoteDataSource implements HomeRemoteDataSource {
 
   @override
   Future<List<SelectionsModel>> getCategories({
+    String langCode = 'ar',
     CancelToken? cancelToken,
   }) async {
     return [];
@@ -262,6 +263,52 @@ void main() {
             expect(products.first.price, 99.0);
           },
         );
+      },
+    );
+    test(
+      'SelectionsModel respects active langCode when parsing localized names',
+      () {
+        final raw = {
+          'id': 'protein',
+          'name': {'ar': 'بروتين', 'en': 'Protein'},
+        };
+
+        expect(SelectionsModel.fromJson(raw, langCode: 'en').label, 'Protein');
+        expect(SelectionsModel.fromJson(raw, langCode: 'ar').label, 'بروتين');
+        expect(
+          SelectionsModel.fromJson(
+            {
+              'id': 'mass',
+              'name': {'ar': 'ضخامه', 'en': '   '},
+            },
+            langCode: 'en',
+          ).label,
+          'ضخامه',
+        );
+      },
+    );
+
+    test(
+      'HomeLocalDataSource keeps cached shortcuts separated by langCode',
+      () async {
+        await homeLocalDataSource.cacheShortcuts(
+          const [SelectionsModel(id: 'protein', label: 'بروتين')],
+          langCode: 'ar',
+        );
+        await homeLocalDataSource.cacheShortcuts(
+          const [SelectionsModel(id: 'protein', label: 'Protein')],
+          langCode: 'en',
+        );
+
+        final arCached = await homeLocalDataSource.getCachedShortcuts(
+          langCode: 'ar',
+        );
+        final enCached = await homeLocalDataSource.getCachedShortcuts(
+          langCode: 'en',
+        );
+
+        expect(arCached.single.label, 'بروتين');
+        expect(enCached.single.label, 'Protein');
       },
     );
   });
