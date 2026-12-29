@@ -15,10 +15,16 @@ class FakeSearchRepository implements SearchRepository {
 
   FakeSearchRepository({this.searchResults = const []});
 
+  String? lastQuery;
+  String? lastBrandId;
+
   @override
   Future<Either<Failure, List<ProductEntity>>> searchProducts(
-    String query,
-  ) async {
+    String query, {
+    String? brandId,
+  }) async {
+    lastQuery = query;
+    lastBrandId = brandId;
     return Right(searchResults);
   }
 
@@ -92,12 +98,25 @@ void main() {
         final result = await useCase('protein');
 
         expect(result.isRight(), isTrue);
+        expect(repo.lastQuery, 'protein');
+        expect(repo.lastBrandId, isNull);
         result.fold(
           (failure) => fail('Expected Right but got Left'),
           (products) => expect(products, [p1, p2]),
         );
       },
     );
+
+    test('SearchProductsUseCase forwards brandId to repository', () async {
+      final repo = FakeSearchRepository(searchResults: [p1]);
+      final useCase = SearchProductsUseCase(repo);
+
+      final result = await useCase('Dymatize', brandId: '10');
+
+      expect(result.isRight(), isTrue);
+      expect(repo.lastQuery, 'Dymatize');
+      expect(repo.lastBrandId, '10');
+    });
 
     test('FilterByPriceUseCase filters products by range correctly', () {
       final repo = FakeSearchRepository();

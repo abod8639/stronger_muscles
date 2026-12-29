@@ -57,8 +57,25 @@ void main() {
         expect(promo.title, isNull);
         expect(promo.subtitle, isNull);
         expect(promo.targetId, isNull);
+        expect(promo.targetName, isNull);
       },
     );
+
+    test('fromJson parses target_name when provided by API', () {
+      final json = {
+        'id': 11,
+        'image_url': 'https://example.com/brand.jpg',
+        'target_type': 'brand',
+        'target_id': '10',
+        'target_name': 'Dymatize',
+      };
+
+      final promo = PromoModel.fromJson(json);
+
+      expect(promo.targetType, 'brand');
+      expect(promo.targetId, '10');
+      expect(promo.targetName, 'Dymatize');
+    });
 
     test('toJson produces expected map structure', () {
       const promo = PromoModel(
@@ -118,6 +135,7 @@ void main() {
         hexBackgroundColor: '#AABBCC',
         targetType: 'brand',
         targetId: 'brand_optimum',
+        targetName: 'Optimum Nutrition',
       );
 
       final model = entity.toModel();
@@ -130,6 +148,7 @@ void main() {
       expect(model.hexBackgroundColor, entity.hexBackgroundColor);
       expect(model.targetType, entity.targetType);
       expect(model.targetId, entity.targetId);
+      expect(model.targetName, entity.targetName);
     });
   });
 }
