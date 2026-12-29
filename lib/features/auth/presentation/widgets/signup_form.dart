@@ -49,6 +49,7 @@ class _SignUpFormState extends State<SignUpForm> {
   }
 
   void _handleSubmit() {
+    if (widget.isLoading) return;
     FocusScope.of(context).unfocus();
     if (_formKey.currentState?.validate() ?? false) {
       widget.onSignUp(

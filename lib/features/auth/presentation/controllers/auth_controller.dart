@@ -28,6 +28,7 @@ class AuthController extends _$AuthController {
   GoogleSignInUseCase? _googleSignInUseCaseOverride;
   UpdateProfileUseCase? _updateProfileUseCaseOverride;
   PushNotificationService? _pushNotificationServiceOverride;
+  bool _isSubmitting = false;
 
   /// Default constructor for Riverpod and production runtime.
   AuthController() {
@@ -101,19 +102,25 @@ class AuthController extends _$AuthController {
     required String email,
     required String password,
   }) async {
+    if (_isSubmitting) return;
+    _isSubmitting = true;
     state = const AsyncLoading();
 
-    final result = await _loginUseCase(email: email, password: password);
+    try {
+      final result = await _loginUseCase(email: email, password: password);
 
-    result.fold(
-      (failure) {
-        state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
-      },
-      (user) {
-        _pushNotificationService.syncDeviceToken();
-        state = AsyncData(user);
-      },
-    );
+      result.fold(
+        (failure) {
+          state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
+        },
+        (user) {
+          _pushNotificationService.syncDeviceToken();
+          state = AsyncData(user);
+        },
+      );
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   Future<void> signUpWithEmail({
@@ -121,39 +128,55 @@ class AuthController extends _$AuthController {
     required String password,
     String? name,
   }) async {
+    if (_isSubmitting) return;
+    _isSubmitting = true;
     state = const AsyncLoading();
 
-    final result = await _registerUseCase(
-      email: email,
-      password: password,
-      name: name ?? '',
-    );
+    try {
+      final result = await _registerUseCase(
+        email: email,
+        password: password,
+        name: name ?? '',
+      );
 
-    result.fold(
-      (failure) {
-        state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
-      },
-      (user) {
-        _pushNotificationService.syncDeviceToken();
-        state = AsyncData(user);
-      },
-    );
+      result.fold(
+        (failure) {
+          state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
+        },
+        (user) {
+          _pushNotificationService.syncDeviceToken();
+          state = AsyncData(user);
+        },
+      );
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   Future<void> signInWithGoogle() async {
+    if (_isSubmitting) return;
+    _isSubmitting = true;
     state = const AsyncLoading();
 
-    final result = await _googleSignInUseCase();
+    try {
+      final result = await _googleSignInUseCase();
 
-    result.fold(
-      (failure) {
-        state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
-      },
-      (user) {
-        _pushNotificationService.syncDeviceToken();
-        state = AsyncData(user);
-      },
-    );
+      result.fold(
+        (failure) {
+          if (failure.type == FailureType.cancel) {
+            state = AsyncData(currentUser);
+            return;
+          }
+          state = AsyncError(failure, failure.stackTrace ?? StackTrace.current);
+        },
+        (user) {
+          _pushNotificationService.syncDeviceToken();
+          state = AsyncData(user);
+        },
+      );
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   Future<void> signOut() async {

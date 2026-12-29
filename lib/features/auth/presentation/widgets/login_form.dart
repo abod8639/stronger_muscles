@@ -41,6 +41,7 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   void _handleSubmit() {
+    if (widget.isLoading) return;
     FocusScope.of(context).unfocus();
     if (_formKey.currentState?.validate() ?? false) {
       widget.onLogin(_emailController.text.trim(), _passwordController.text);

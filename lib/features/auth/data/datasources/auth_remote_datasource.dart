@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:stronger_muscles/core/config/api_config.dart';
 import 'package:stronger_muscles/core/errors/exceptions.dart';
+import 'package:stronger_muscles/core/errors/failures.dart';
 import 'package:stronger_muscles/core/services/api_service.dart';
 import 'package:stronger_muscles/features/auth/data/models/user_model.dart';
 
@@ -91,20 +92,70 @@ abstract class AuthRemoteDataSource {
 
 /// Production implementation of [AuthRemoteDataSource] utilizing [ApiService] and [Dio].
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
+  static Future<void>? _sharedGoogleInitFuture;
+
   final ApiService _apiService;
   final GoogleSignIn? _googleSignInInstance;
   final Duration _authTimeout;
+  Future<void>? _instanceGoogleInitFuture;
 
   AuthRemoteDataSourceImpl({
     required ApiService apiService,
     GoogleSignIn? googleSignIn,
-    Duration authTimeout = const Duration(seconds: 20),
+    Duration authTimeout = const Duration(seconds: 15),
   }) : _apiService = apiService,
        _googleSignInInstance = googleSignIn,
        _authTimeout = authTimeout;
 
   GoogleSignIn get _googleSignIn =>
       _googleSignInInstance ?? GoogleSignIn.instance;
+
+  Future<void> _ensureGoogleSignInInitialized() async {
+    final bool useShared = _googleSignInInstance == null;
+    Future<void>? existing = useShared
+        ? _sharedGoogleInitFuture
+        : _instanceGoogleInitFuture;
+
+    if (existing == null) {
+      final initFuture = _googleSignIn.initialize();
+      if (useShared) {
+        _sharedGoogleInitFuture = initFuture;
+      } else {
+        _instanceGoogleInitFuture = initFuture;
+      }
+      existing = initFuture;
+    }
+
+    try {
+      await existing;
+    } catch (_) {
+      if (useShared) {
+        _sharedGoogleInitFuture = null;
+      } else {
+        _instanceGoogleInitFuture = null;
+      }
+      rethrow;
+    }
+  }
+
+  String _mapGoogleSignInException(GoogleSignInException e) {
+    if (kDebugMode) {
+      debugPrint(
+        'GoogleSignInException: code=${e.code}, description=${e.description}, details=${e.details}',
+      );
+    }
+
+    return switch (e.code) {
+      GoogleSignInExceptionCode.clientConfigurationError ||
+      GoogleSignInExceptionCode.providerConfigurationError =>
+        'تعذر تهيئة تسجيل الدخول باستخدام Google. يرجى التحقق من إعدادات التطبيق في Firebase (SHA-1).',
+      GoogleSignInExceptionCode.interrupted =>
+        'تمت مقاطعة عملية تسجيل الدخول باستخدام Google، يرجى المحاولة مرة أخرى.',
+      GoogleSignInExceptionCode.uiUnavailable =>
+        'تعذر عرض نافذة اختيار حساب Google حالياً، يرجى إعادة المحاولة.',
+      _ => 'فشلت عملية تسجيل الدخول باستخدام Google، يرجى المحاولة مرة أخرى.',
+    };
+  }
 
   @override
   Future<UserModel> login({
@@ -117,7 +168,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       timeout: _authTimeout,
     );
 
-    return await compute(parseUserFromResponse, response.data);
+    return parseUserFromResponse(response.data);
   }
 
   @override
@@ -132,38 +183,67 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       timeout: _authTimeout,
     );
 
-    return await compute(parseUserFromResponse, response.data);
+    return parseUserFromResponse(response.data);
   }
 
   @override
   Future<UserModel> googleSignIn() async {
     try {
-      try {
-        await _googleSignIn.initialize();
-      } catch (_) {
-        // Safe to ignore if already initialized in this process
-      }
+      await _ensureGoogleSignInInitialized();
 
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
+      final String trimmedName = googleUser.displayName?.trim() ?? '';
+      final String displayName = trimmedName.isNotEmpty
+          ? trimmedName
+          : googleUser.email.split('@').first;
 
       final response = await _apiService.post(
         ApiConfig.googleSignIn,
         data: {
           'email': googleUser.email,
-          'name': googleUser.displayName ?? '',
+          'name': displayName,
           'photo_url': googleUser.photoUrl,
         },
         timeout: _authTimeout,
       );
 
-      return await compute(parseUserFromResponse, response.data);
+      return parseUserFromResponse(response.data);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        if (kDebugMode) {
+          debugPrint(
+            'GoogleSignIn canceled (description=${e.description}, details=${e.details})',
+          );
+        }
+        throw const CancelAppException(
+          message: 'تم إلغاء تسجيل الدخول باستخدام Google',
+        );
+      }
+      throw AuthException(message: _mapGoogleSignInException(e));
+    } on Failure {
+      rethrow;
+    } on CancelAppException {
+      rethrow;
     } on DioException {
       rethrow;
     } on AuthException {
       rethrow;
+    } on ParsingException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    } on TimeoutAppException {
+      rethrow;
+    } on ValidationException {
+      rethrow;
     } catch (e) {
-      throw AuthException(
-        message: 'فشلت عملية تسجيل الدخول باستخدام Google: $e',
+      if (kDebugMode) {
+        debugPrint('Unexpected GoogleSignIn error: $e');
+      }
+      throw const AuthException(
+        message: 'فشلت عملية تسجيل الدخول باستخدام Google، يرجى المحاولة مرة أخرى.',
       );
     }
   }
@@ -175,7 +255,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       timeout: _authTimeout,
     );
 
-    return await compute(parseUserFromResponse, response.data);
+    return parseUserFromResponse(response.data);
   }
 
   @override
@@ -200,7 +280,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       timeout: _authTimeout,
     );
 
-    return await compute(parseUserFromResponse, response.data);
+    return parseUserFromResponse(response.data);
   }
 
   @override
