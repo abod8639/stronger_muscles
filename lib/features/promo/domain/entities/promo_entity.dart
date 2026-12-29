@@ -11,6 +11,7 @@ class PromoEntity {
   final String hexBackgroundColor;
   final String targetType;
   final String? targetId;
+  final String? targetName;
 
   const PromoEntity({
     required this.id,
@@ -21,6 +22,7 @@ class PromoEntity {
     this.hexBackgroundColor = '#FFFFFF',
     this.targetType = 'none',
     this.targetId,
+    this.targetName,
   });
 
   /// Parse the hex background color safely with fallback to white
@@ -43,6 +45,7 @@ class PromoEntity {
     String? hexBackgroundColor,
     String? targetType,
     String? targetId,
+    String? targetName,
   }) {
     return PromoEntity(
       id: id ?? this.id,
@@ -53,6 +56,7 @@ class PromoEntity {
       hexBackgroundColor: hexBackgroundColor ?? this.hexBackgroundColor,
       targetType: targetType ?? this.targetType,
       targetId: targetId ?? this.targetId,
+      targetName: targetName ?? this.targetName,
     );
   }
 
@@ -67,7 +71,8 @@ class PromoEntity {
         other.buttonText == buttonText &&
         other.hexBackgroundColor == hexBackgroundColor &&
         other.targetType == targetType &&
-        other.targetId == targetId;
+        other.targetId == targetId &&
+        other.targetName == targetName;
   }
 
   @override
@@ -81,11 +86,12 @@ class PromoEntity {
       hexBackgroundColor,
       targetType,
       targetId,
+      targetName,
     );
   }
 
   @override
   String toString() {
-    return 'PromoEntity(id: $id, title: $title, targetType: $targetType, targetId: $targetId)';
+    return 'PromoEntity(id: $id, title: $title, targetType: $targetType, targetId: $targetId, targetName: $targetName)';
   }
 }

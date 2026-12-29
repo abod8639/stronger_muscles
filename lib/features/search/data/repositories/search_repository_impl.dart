@@ -22,18 +22,28 @@ class SearchRepositoryImpl implements SearchRepository {
 
   @override
   Future<Either<Failure, List<ProductEntity>>> searchProducts(
-    String query,
-  ) async {
+    String query, {
+    String? brandId,
+  }) async {
+    final normalizedBrandId = brandId?.trim().isNotEmpty == true
+        ? brandId!.trim()
+        : null;
+    final cacheKey = normalizedBrandId != null
+        ? 'brand_id:$normalizedBrandId'
+        : query;
     try {
-      final models = await _remoteDataSource.searchProducts(query);
+      final models = await _remoteDataSource.searchProducts(
+        query,
+        brandId: normalizedBrandId,
+      );
       if (models.isNotEmpty) {
-        await _localDataSource.cacheSearchResults(query, models);
+        await _localDataSource.cacheSearchResults(cacheKey, models);
       }
       return Right(models.map((m) => m.toEntity()).toList());
     } on Failure catch (failure) {
-      return _fallbackCachedOrFailure(query, failure);
+      return _fallbackCachedOrFailure(cacheKey, failure);
     } on DioException catch (e) {
-      return _fallbackCachedOrFailure(query, _mapDioException(e));
+      return _fallbackCachedOrFailure(cacheKey, _mapDioException(e));
     } on HiveError catch (e, st) {
       return Left(
         CacheFailure(
@@ -46,7 +56,7 @@ class SearchRepositoryImpl implements SearchRepository {
       return Left(ParsingFailure(originalError: e, stackTrace: st));
     } catch (e, st) {
       return _fallbackCachedOrFailure(
-        query,
+        cacheKey,
         Failure(
           message: 'حدث خطأ غير متوقع أثناء البحث عن المنتجات',
           type: FailureType.unknown,

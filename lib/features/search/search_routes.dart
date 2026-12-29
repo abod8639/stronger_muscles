@@ -13,6 +13,7 @@ class SearchRoutes {
         bool isFocused = true;
         String? initialQuery = state.uri.queryParameters['q'];
         String? initialBrand = state.uri.queryParameters['brand'];
+        String? initialBrandId = state.uri.queryParameters['brand_id'];
 
         if (extra is bool) {
           isFocused = extra;
@@ -23,12 +24,14 @@ class SearchRoutes {
           isFocused = extra['isFocused'] as bool? ?? false;
           initialQuery = extra['query'] as String?;
           initialBrand = extra['brand'] as String?;
+          initialBrandId = extra['brandId'] as String?;
         }
 
         return SearchPage(
           isFocused: isFocused,
           initialQuery: initialQuery,
           initialBrand: initialBrand,
+          initialBrandId: initialBrandId,
         );
       },
     ),

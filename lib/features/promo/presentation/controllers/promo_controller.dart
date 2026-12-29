@@ -94,16 +94,26 @@ class PromoController extends _$PromoController {
       }
 
       if (promo.targetType == 'brand') {
-        final brandName = promo.targetId!;
+        final targetId = promo.targetId!.trim();
+        final resolvedName = promo.targetName?.trim();
+        final isLegacyNumericId = RegExp(r'^\d+$').hasMatch(targetId);
+        final displayBrandName =
+            (resolvedName != null && resolvedName.isNotEmpty)
+            ? resolvedName
+            : (isLegacyNumericId ? '' : targetId);
+        final brandId = isLegacyNumericId ? targetId : null;
+
         ref
             .read(productSearchControllerProvider.notifier)
-            .searchByBrand(brandName);
+            .searchByBrand(displayBrandName, brandId: brandId);
+
         if (context.mounted) {
           context.push(
             AppRoutes.search,
             extra: <String, dynamic>{
-              'brand': brandName,
-              'query': brandName,
+              'brand': displayBrandName,
+              'brandId': brandId,
+              'query': displayBrandName,
               'isFocused': false,
             },
           );
