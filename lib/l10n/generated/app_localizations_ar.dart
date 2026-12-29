@@ -973,4 +973,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signOutConfirm => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get supplementFacts => 'الحقائق الغذائية';
 }

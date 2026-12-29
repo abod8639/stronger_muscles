@@ -977,4 +977,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutConfirm => 'Are you sure you want to sign out?';
+
+  @override
+  String get supplementFacts => 'Supplement Facts';
 }

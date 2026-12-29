@@ -312,5 +312,6 @@
   "paymentGatewayOpenFailed": "تعذر فتح بوابة الدفع",
   "paymentLinkUnavailable": "رابط الدفع غير متاح حالياً، يرجى المحاولة مرة أخرى أو اختيار طريقة دفع أخرى",
   "profileUpdated": "تم تحديث الملف الشخصي",
-  "signOutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
+  "signOutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "supplementFacts": "الحقائق الغذائية"
 }

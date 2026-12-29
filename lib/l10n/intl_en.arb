@@ -314,5 +314,6 @@
   "paymentGatewayOpenFailed": "Couldn't open the payment gateway",
   "paymentLinkUnavailable": "The payment link isn't available. Please try again or choose another payment method.",
   "profileUpdated": "Profile updated",
-  "signOutConfirm": "Are you sure you want to sign out?"
+  "signOutConfirm": "Are you sure you want to sign out?",
+  "supplementFacts": "Supplement Facts"
 }
