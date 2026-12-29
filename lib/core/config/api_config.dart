@@ -28,16 +28,35 @@ class ApiConfig {
     return '192.168.1.5';
   }
 
-  static const int wsPort = 8085;
-  static const String wsKey = 'r5srrlrufruxbdrppf6x';
-  static const String wsScheme = 'ws';
+  static int get wsPort {
+    if (dotenv.isInitialized) {
+      final envPort = int.tryParse(dotenv.env['WS_PORT'] ?? '');
+      if (envPort != null) return envPort;
+    }
+    return 8085;
+  }
+
+  static String get wsKey {
+    if (dotenv.isInitialized) {
+      final envKey = dotenv.env['WS_KEY'];
+      if (envKey != null && envKey.isNotEmpty) return envKey;
+    }
+    return const String.fromEnvironment('WS_KEY', defaultValue: 'r5srrlrufruxbdrppf6x');
+  }
+
+  static String get wsScheme {
+    if (dotenv.isInitialized) {
+      final envScheme = dotenv.env['WS_SCHEME'];
+      if (envScheme != null && envScheme.isNotEmpty) return envScheme;
+    }
+    return 'ws';
+  }
 
   // Auth
   static const String login = '/auth/login';
   static const String register = '/auth/register';
   static const String googleSignIn = '/auth/google-signin';
   static const String logout = '/auth/logout';
-  static const String testLogin = '/auth/test-login';
   static const String updateProfileRoute = '/auth/update-profile';
   static const String addresses = '/customer/addresses';
 

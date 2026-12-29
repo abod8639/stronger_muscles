@@ -240,7 +240,7 @@ class __$$PromoModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-@HiveType(typeId: 10)
+@HiveType(typeId: 14)
 class _$PromoModelImpl extends _PromoModel {
   const _$PromoModelImpl({
     @HiveField(0) required this.id,
