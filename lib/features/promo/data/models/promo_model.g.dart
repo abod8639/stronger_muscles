@@ -8,7 +8,7 @@ part of 'promo_model.dart';
 
 class PromoModelImplAdapter extends TypeAdapter<_$PromoModelImpl> {
   @override
-  final int typeId = 10;
+  final int typeId = 14;
 
   @override
   _$PromoModelImpl read(BinaryReader reader) {

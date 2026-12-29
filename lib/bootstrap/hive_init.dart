@@ -10,6 +10,7 @@ import 'package:stronger_muscles/features/cart/data/models/cart_item_model.dart'
 import 'package:stronger_muscles/features/order/data/models/order_model.dart';
 import 'package:stronger_muscles/features/profile/data/models/address_model.dart';
 import 'package:stronger_muscles/features/profile/data/models/user_model.dart';
+import 'package:stronger_muscles/features/promo/data/models/promo_model.dart';
 
 Future<void> hiveInit() async {
   // Register Adapters
@@ -27,6 +28,7 @@ Future<void> hiveInit() async {
   Hive.registerAdapter(ProductCategoryAdapter());
   Hive.registerAdapter(ProductSizeAdapter());
   Hive.registerAdapter(ReviewModelAdapter());
+  Hive.registerAdapter(PromoModelImplAdapter());
 
   // Open Boxes
   await Hive.openBox<CartItemModel>('cart');
@@ -39,4 +41,5 @@ Future<void> hiveInit() async {
   await Hive.openBox('settings');
   await Hive.openBox('auth_box');
   await Hive.openBox<String>('search_history');
+  await Hive.openBox<PromoModel>('promos');
 }
