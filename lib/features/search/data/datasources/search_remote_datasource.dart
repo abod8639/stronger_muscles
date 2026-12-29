@@ -5,7 +5,7 @@ import 'package:stronger_muscles/features/product/product_feature.dart';
 
 /// Contract for remote search queries via HTTP/Dio.
 abstract class SearchRemoteDataSource {
-  Future<List<ProductModel>> searchProducts(String query);
+  Future<List<ProductModel>> searchProducts(String query, {String? brandId});
 }
 
 /// Remote data source implementation using Dio via [ApiService].
@@ -15,11 +15,18 @@ class SearchRemoteDataSourceImpl implements SearchRemoteDataSource {
   SearchRemoteDataSourceImpl(this._apiService);
 
   @override
-  Future<List<ProductModel>> searchProducts(String query) async {
+  Future<List<ProductModel>> searchProducts(
+    String query, {
+    String? brandId,
+  }) async {
     try {
+      final hasBrandId = brandId != null && brandId.trim().isNotEmpty;
       final response = await _apiService.get(
         ApiConfig.products,
-        queryParameters: {'search': query, 'limit': 50},
+        queryParameters: {
+          if (hasBrandId) 'brand_id': brandId.trim() else 'search': query,
+          'limit': 50,
+        },
       );
 
       final data = response.data;

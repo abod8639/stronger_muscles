@@ -25,10 +25,12 @@ class ProductSearchController extends _$ProductSearchController {
 
   String _searchQuery = "";
   String? _selectedBrand;
+  String? _selectedBrandId;
   double _filterMinPrice = 0.0;
   double _filterMaxPrice = 1000.0;
   double _dataMinPrice = 0.0;
   double _dataMaxPrice = 1000.0;
+  bool _isPriceFilterEnabled = false;
   bool _hasSearched = false;
   bool _isSearching = false;
 
@@ -38,10 +40,12 @@ class ProductSearchController extends _$ProductSearchController {
   double get dataMaxPrice => _dataMaxPrice;
   String get searchQuery => _searchQuery;
   String? get selectedBrand => _selectedBrand;
+  String? get selectedBrandId => _selectedBrandId;
   bool get hasSearched => _hasSearched;
   bool get isSearching => _isSearching;
 
   bool get isPriceFilterActive =>
+      _isPriceFilterEnabled &&
       _dataMaxPrice > _dataMinPrice &&
       (_filterMinPrice > _dataMinPrice || _filterMaxPrice < _dataMaxPrice);
 
@@ -125,6 +129,7 @@ class ProductSearchController extends _$ProductSearchController {
     if (_selectedBrand != null &&
         trimmed.toLowerCase() != _selectedBrand!.toLowerCase()) {
       _selectedBrand = null;
+      _selectedBrandId = null;
     }
 
     if (trimmed.isEmpty) {
@@ -150,6 +155,8 @@ class ProductSearchController extends _$ProductSearchController {
       return;
     }
 
+    _selectedBrand = null;
+    _selectedBrandId = null;
     _hasSearched = true;
     textController.text = trimmed;
 
@@ -161,25 +168,41 @@ class ProductSearchController extends _$ProductSearchController {
   }
 
   /// Direct search by brand (e.g. from product details or banner tap)
-  void searchByBrand(String brand) {
+  void searchByBrand(String brand, {String? brandId}) {
     _debounceTimer?.cancel();
     _searchRequestId++;
     final trimmed = brand.trim();
+    final normalizedBrandId = brandId?.trim().isNotEmpty == true
+        ? brandId!.trim()
+        : null;
     _selectedBrand = trimmed;
+    _selectedBrandId = normalizedBrandId;
     _searchQuery = trimmed;
+    _isPriceFilterEnabled = false;
     _hasSearched = true;
     textController.text = trimmed;
 
-    // 1. Instant local search prioritizing exact brand
-    _performLocalSearchOnly(trimmed);
+    if (normalizedBrandId == null && trimmed.isEmpty) {
+      clearSearch();
+      return;
+    }
 
-    // 2. Immediate remote search for this brand (no debounce needed for direct click)
-    _handleRemoteSearch(trimmed);
+    // 1. Instant local search preview when we already have a display brand name
+    if (trimmed.isNotEmpty) {
+      _performLocalSearchOnly(trimmed);
+    } else {
+      _combinedResults = [];
+      state = const AsyncLoading();
+    }
+
+    // 2. Immediate remote search (strictly by brand_id when available)
+    _handleRemoteSearch(trimmed, brandId: normalizedBrandId);
   }
 
   void clearBrandFilter() {
     final oldBrand = _selectedBrand;
     _selectedBrand = null;
+    _selectedBrandId = null;
     if (_searchQuery.isNotEmpty &&
         (oldBrand == null ||
             _searchQuery.toLowerCase() != oldBrand.toLowerCase())) {
@@ -199,6 +222,8 @@ class ProductSearchController extends _$ProductSearchController {
     _searchRequestId++;
     _searchQuery = "";
     _selectedBrand = null;
+    _selectedBrandId = null;
+    _isPriceFilterEnabled = false;
     _hasSearched = false;
     _isSearching = false;
     textController.clear();
@@ -232,9 +257,12 @@ class ProductSearchController extends _$ProductSearchController {
   }
 
   /// Handles remote search with combined results via fpdart Either (Rule 3 & 4)
-  Future<void> _handleRemoteSearch(String query) async {
+  Future<void> _handleRemoteSearch(String query, {String? brandId}) async {
     final trimmed = query.trim();
-    if (trimmed.isEmpty) return;
+    final normalizedBrandId = brandId?.trim().isNotEmpty == true
+        ? brandId!.trim()
+        : null;
+    if (trimmed.isEmpty && normalizedBrandId == null) return;
 
     final currentRequestId = ++_searchRequestId;
     _isSearching = true;
@@ -244,11 +272,15 @@ class ProductSearchController extends _$ProductSearchController {
       state = AsyncData(state.value!);
     }
 
-    final result = await _searchProductsUseCase(trimmed);
+    final result = await _searchProductsUseCase(
+      trimmed,
+      brandId: normalizedBrandId,
+    );
 
     // If query has changed or a newer search was started while this was in flight, discard!
     if (currentRequestId != _searchRequestId ||
-        _searchQuery.trim() != trimmed) {
+        _searchQuery.trim() != trimmed ||
+        _selectedBrandId != normalizedBrandId) {
       return;
     }
 
@@ -264,6 +296,28 @@ class ProductSearchController extends _$ProductSearchController {
         }
       },
       (remoteResults) {
+        if (normalizedBrandId != null) {
+          // Trust server-side brand_id filtering directly so localized name differences never drop matches.
+          if ((_selectedBrand == null || _selectedBrand!.isEmpty) &&
+              remoteResults.isNotEmpty) {
+            final inferredBrand = remoteResults
+                .map((p) => p.brand?.trim())
+                .firstWhere(
+                  (b) => b != null && b.isNotEmpty,
+                  orElse: () => null,
+                );
+            if (inferredBrand != null) {
+              _selectedBrand = inferredBrand;
+              _searchQuery = inferredBrand;
+              textController.text = inferredBrand;
+            }
+          }
+          _combinedResults = remoteResults;
+          _updateDataBounds();
+          _applyFiltersToResults(remoteResults);
+          return;
+        }
+
         final locale = ref.read(languageControllerProvider).languageCode;
         final existingIds = _combinedResults.map((e) => e.id).toSet();
         final List<ProductEntity> newRemote = [];
@@ -399,6 +453,12 @@ class ProductSearchController extends _$ProductSearchController {
     _dataMinPrice = bounds.min;
     _dataMaxPrice = bounds.max;
 
+    if (!_isPriceFilterEnabled) {
+      _filterMinPrice = _dataMinPrice;
+      _filterMaxPrice = _dataMaxPrice;
+      return;
+    }
+
     _filterMinPrice = _filterMinPrice.clamp(_dataMinPrice, _dataMaxPrice);
     _filterMaxPrice = _filterMaxPrice.clamp(_dataMinPrice, _dataMaxPrice);
   }
@@ -406,6 +466,7 @@ class ProductSearchController extends _$ProductSearchController {
   void applyPriceFilter(double min, double max) {
     _filterMinPrice = min;
     _filterMaxPrice = max;
+    _isPriceFilterEnabled = min > _dataMinPrice || max < _dataMaxPrice;
     _applyFiltersToResults(
       _combinedResults.isEmpty && !_hasSearched
           ? _localProducts
@@ -414,6 +475,7 @@ class ProductSearchController extends _$ProductSearchController {
   }
 
   void resetPriceFilter() {
+    _isPriceFilterEnabled = false;
     _filterMinPrice = _dataMinPrice;
     _filterMaxPrice = _dataMaxPrice;
     _applyFiltersToResults(
@@ -428,6 +490,10 @@ class ProductSearchController extends _$ProductSearchController {
   }
 
   void _applyFiltersToResults(List<ProductEntity> results) {
+    if (!_isPriceFilterEnabled) {
+      state = AsyncData(results);
+      return;
+    }
     final filtered = _filterByPriceUseCase(
       results,
       _filterMinPrice,

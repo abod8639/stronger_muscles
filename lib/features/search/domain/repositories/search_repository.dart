@@ -6,8 +6,11 @@ import 'package:stronger_muscles/features/search/domain/entities/price_bounds.da
 /// Pure domain repository defining the contract for search data operations.
 /// Operates strictly on domain entities [ProductEntity] and [PriceBounds].
 abstract class SearchRepository {
-  /// Fetches products matching [query] wrapped in functional [Either].
-  Future<Either<Failure, List<ProductEntity>>> searchProducts(String query);
+  /// Fetches products matching [query] or [brandId] wrapped in functional [Either].
+  Future<Either<Failure, List<ProductEntity>>> searchProducts(
+    String query, {
+    String? brandId,
+  });
 
   /// Filters [products] by price range [min] to [max].
   List<ProductEntity> filterByPrice(
