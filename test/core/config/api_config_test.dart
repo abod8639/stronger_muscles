@@ -23,7 +23,7 @@ void main() {
 
     test('baseUrl returns default IP/port when dotenv is not set or empty', () {
       dotenv.loadFromString(envString: '', isOptional: true);
-      expect(ApiConfig.baseUrl, 'http://192.168.1.17:8080/api/v1');
+      expect(ApiConfig.baseUrl, 'http://192.168.1.5:8080/api/v1');
     });
 
     test('baseUrl appends /api/v1 if not already present in BASE_URL', () {

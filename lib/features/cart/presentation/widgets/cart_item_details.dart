@@ -48,8 +48,33 @@ class CartItemDetails extends StatelessWidget {
         ),
         if ((flavor?.isNotEmpty ?? false) || (size?.isNotEmpty ?? false)) ...[
           const SizedBox(height: AppDimens.spacingSm),
-          if (size != null && size.isNotEmpty)
-            _VariantChip(label: '${l10n.size}: $size'),
+          Wrap(
+            spacing: AppDimens.spacingSm,
+            runSpacing: AppDimens.spacingXs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (flavor != null && flavor.isNotEmpty)
+                Builder(
+                  builder: (_) {
+                    final details = getFlavorDetails(
+                      item.selectedFlavorImage?.isNotEmpty == true
+                          ? '$flavor|${item.selectedFlavorImage}'
+                          : flavor,
+                    );
+                    return FlavorImage(
+                      isSelected: false,
+                      baseColor: details.color,
+                      details: details,
+                      height: 28,
+                      width: 84,
+                      shadow: true,
+                    );
+                  },
+                ),
+              if (size != null && size.isNotEmpty)
+                _VariantChip(label: '${l10n.size}: $size'),
+            ],
+          ),
         ],
       ],
     );
