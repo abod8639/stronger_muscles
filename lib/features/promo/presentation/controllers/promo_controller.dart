@@ -18,18 +18,21 @@ Future<List<PromoEntity>> promos(PromosRef ref) async {
 }
 
 @riverpod
-class PromoController extends _$PromoController {
+class PromoController extends _$PromoController with WidgetsBindingObserver {
   Timer? _timer;
   late final PageController pageController;
   final int initialPage = 10000;
   bool _isHandlingTap = false;
+  bool _isAppResumed = true;
 
   @override
   int build() {
     pageController = PageController(initialPage: initialPage);
+    WidgetsBinding.instance.addObserver(this);
     _startAutoPlay();
 
     ref.onDispose(() {
+      WidgetsBinding.instance.removeObserver(this);
       _timer?.cancel();
       pageController.dispose();
     });
@@ -37,12 +40,24 @@ class PromoController extends _$PromoController {
     return 0; // Current index
   }
 
-  void _startAutoPlay() {
-    _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
-      if (!pageController.hasClients) return;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _isAppResumed = state == AppLifecycleState.resumed;
+    if (_isAppResumed) {
+      _startAutoPlay();
+    } else {
+      _timer?.cancel();
+      _timer = null;
+    }
+  }
 
-      final promosAsync = ref.read(promosProvider);
-      if (promosAsync.value == null || promosAsync.value!.isEmpty) return;
+  void _startAutoPlay() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
+      if (!_isAppResumed || !pageController.hasClients) return;
+
+      final promos = ref.read(promosProvider).valueOrNull;
+      if (promos == null || promos.length <= 1) return;
 
       final nextPage = pageController.page!.round() + 1;
       pageController.animateToPage(

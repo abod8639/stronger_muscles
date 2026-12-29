@@ -7,7 +7,7 @@ part 'promo_model.g.dart';
 
 @freezed
 class PromoModel with _$PromoModel {
-  @HiveType(typeId: 10)
+  @HiveType(typeId: 14)
   const factory PromoModel({
     @HiveField(0) required int id,
     @HiveField(1) String? title,
