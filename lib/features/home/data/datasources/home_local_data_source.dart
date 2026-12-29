@@ -5,8 +5,11 @@ import 'package:stronger_muscles/features/product/product_feature.dart';
 
 /// Local data source contract for Home feature caching.
 abstract class HomeLocalDataSource {
-  Future<List<SelectionsModel>> getCachedShortcuts();
-  Future<void> cacheShortcuts(List<SelectionsModel> shortcuts);
+  Future<List<SelectionsModel>> getCachedShortcuts({String langCode = 'ar'});
+  Future<void> cacheShortcuts(
+    List<SelectionsModel> shortcuts, {
+    String langCode = 'ar',
+  });
 
   Future<List<ProductModel>> getCachedProducts({String? categoryId});
   Future<void> cacheProducts(List<ProductModel> products);
@@ -20,6 +23,11 @@ abstract class HomeLocalDataSource {
 class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   static const String boxName = 'home_box';
   static const String _shortcutsKey = 'cached_shortcuts';
+
+  String _shortcutsCacheKey(String langCode) {
+    final normalized = langCode.trim().toLowerCase();
+    return normalized.isEmpty ? _shortcutsKey : '${_shortcutsKey}_$normalized';
+  }
 
   Box? _box;
   final Map<String, dynamic> _inMemoryFallback = {};
@@ -51,23 +59,29 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   }
 
   @override
-  Future<List<SelectionsModel>> getCachedShortcuts() async {
+  Future<List<SelectionsModel>> getCachedShortcuts({
+    String langCode = 'ar',
+  }) async {
+    final cacheKey = _shortcutsCacheKey(langCode);
     try {
       final box = await _getBoxSafe();
       dynamic raw;
       if (box != null) {
-        raw = box.get(_shortcutsKey);
+        raw = box.get(cacheKey);
       } else {
-        raw = _inMemoryFallback[_shortcutsKey];
+        raw = _inMemoryFallback[cacheKey];
       }
 
       if (raw is List) {
         return raw.map((item) {
           if (item is SelectionsModel) return item;
           if (item is Map) {
-            return SelectionsModel.fromJson(Map<String, dynamic>.from(item));
+            return SelectionsModel.fromJson(
+              Map<String, dynamic>.from(item),
+              langCode: langCode,
+            );
           }
-          return SelectionsModel.fromJson(item);
+          return SelectionsModel.fromJson(item, langCode: langCode);
         }).toList();
       }
       return const [];
@@ -78,17 +92,21 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
   }
 
   @override
-  Future<void> cacheShortcuts(List<SelectionsModel> shortcuts) async {
+  Future<void> cacheShortcuts(
+    List<SelectionsModel> shortcuts, {
+    String langCode = 'ar',
+  }) async {
+    final cacheKey = _shortcutsCacheKey(langCode);
     try {
       final serialized = shortcuts.map((s) => s.toJson()).toList();
       final box = await _getBoxSafe();
       if (box != null) {
-        await box.put(_shortcutsKey, serialized);
+        await box.put(cacheKey, serialized);
       }
-      _inMemoryFallback[_shortcutsKey] = serialized;
+      _inMemoryFallback[cacheKey] = serialized;
     } catch (e) {
       debugPrint('[HomeLocalDataSource] Error caching shortcuts: $e');
-      _inMemoryFallback[_shortcutsKey] = shortcuts
+      _inMemoryFallback[cacheKey] = shortcuts
           .map((s) => s.toJson())
           .toList();
     }
@@ -150,6 +168,8 @@ class HomeLocalDataSourceImpl implements HomeLocalDataSource {
       final box = await _getBoxSafe();
       if (box != null) {
         await box.delete(_shortcutsKey);
+        await box.delete(_shortcutsCacheKey('ar'));
+        await box.delete(_shortcutsCacheKey('en'));
       }
       _inMemoryFallback.clear();
       await _productLocalDataSource.clearCache();
