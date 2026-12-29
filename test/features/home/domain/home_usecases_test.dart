@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:stronger_muscles/core/constants/app_assets.dart';
 import 'package:stronger_muscles/core/error/error.dart';
 import 'package:stronger_muscles/features/home/domain/entities/selection_entity.dart';
 import 'package:stronger_muscles/features/home/domain/repositories/home_repository.dart';
@@ -154,6 +155,79 @@ void main() {
 
         expect(shortcutHome.icon, Icons.home);
         expect(shortcutProtein.icon, Icons.fitness_center);
+      },
+    );
+
+    test(
+      'SelectionEntityUiX maps keys and Arabic labels to SVG assets accurately',
+      () {
+        const cases = <(SelectionEntity, String)>[
+          (
+            SelectionEntity(id: '', label: 'categoryHome', iconKey: 'home'),
+            AppAssets.navHomeActive,
+          ),
+          (
+            SelectionEntity(
+              id: 'offers',
+              label: 'categoryOffers',
+              iconKey: 'offers',
+            ),
+            AppAssets.catOffers,
+          ),
+          (
+            SelectionEntity(id: 'protein', label: 'بروتين', iconKey: 'protein'),
+            AppAssets.catProtein,
+          ),
+          (
+            SelectionEntity(
+              id: 'pre-workout',
+              label: 'Pre-Workout',
+              iconKey: 'pre-workout',
+            ),
+            AppAssets.catPreWorkout,
+          ),
+          (
+            SelectionEntity(id: 'cat_4', label: 'ضخامه', iconKey: 'cat_4'),
+            AppAssets.catMassGainer,
+          ),
+          (
+            SelectionEntity(
+              id: 'mass_gainer',
+              label: 'Mass Gainer',
+              iconKey: 'mass_gainer',
+            ),
+            AppAssets.catMassGainer,
+          ),
+          (
+            SelectionEntity(
+              id: 'support-male',
+              label: 'support male',
+              iconKey: 'support-male',
+            ),
+            AppAssets.catMaleSupport,
+          ),
+          (
+            SelectionEntity(
+              id: '0fbb220f-37a4-3db8-914c-32f52d769797',
+              label: 'الكريمات',
+              iconKey: '0fbb220f-37a4-3db8-914c-32f52d769797',
+            ),
+            AppAssets.catCreams,
+          ),
+          (
+            SelectionEntity(id: 'unknown', label: 'Other', iconKey: 'xyz'),
+            AppAssets.catDefault,
+          ),
+        ];
+
+        for (final (entity, expectedAsset) in cases) {
+          expect(
+            entity.svgAsset,
+            expectedAsset,
+            reason:
+                'Failed for id=${entity.id}, label=${entity.label}, iconKey=${entity.iconKey}',
+          );
+        }
       },
     );
   });

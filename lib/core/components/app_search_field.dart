@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stronger_muscles/core/components/app_svg_icon.dart';
+import 'package:stronger_muscles/core/constants/app_assets.dart';
 import 'package:stronger_muscles/core/theme/theme.dart';
 import 'package:stronger_muscles/core/constants/app_colors.dart';
 
@@ -94,10 +96,13 @@ class _AppSearchFieldState extends State<AppSearchField> {
             color: colorScheme.onSurfaceVariant,
           ),
           filled: false,
-          prefixIcon: const Icon(
-            Icons.search_rounded,
-            color: AppColors.primary,
-            size: 22,
+          prefixIcon: const Padding(
+            padding: EdgeInsets.all(13.0),
+            child: AppSvgIcon(
+              AppAssets.icSearch,
+              size: 20,
+              color: AppColors.primary,
+            ),
           ),
           suffixIcon: Row(
             mainAxisSize: MainAxisSize.min,

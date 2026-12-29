@@ -52,13 +52,13 @@ class ShortcutItem extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppIconTile(
-              icon: item.icon,
+              svgAsset: item.svgAsset,
               circular: true,
-              iconSize: 26.0,
-              padding: 15.0,
+              iconSize: 28.0,
+              padding: 14.0,
               color: activeColor,
               backgroundColor: isSelected
-                  ? AppColors.primary.withValues(alpha: 0.12)
+                  ? AppColors.primary.withValues(alpha: 0.14)
                   : context.colorScheme.surfaceContainerHighest,
               boxShadow: isSelected ? AppShadows.soft(AppColors.primary) : null,
             ),

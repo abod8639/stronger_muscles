@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Soft energetic background glow -->
+  <circle cx="12" cy="12" r="9.4" fill="#FFFFFF" opacity="0.14"/>
+  <!-- Sparkle bursts -->
+  <path d="M5.4 2.8L6 4.6L7.8 5.2L6 5.8L5.4 7.6L4.8 5.8L3 5.2L4.8 4.6L5.4 2.8Z" fill="#FFFFFF" opacity="0.78"/>
+  <path d="M20.2 8.2L20.6 9.4L21.8 9.8L20.6 10.2L20.2 11.4L19.8 10.2L18.6 9.8L19.8 9.4L20.2 8.2Z" fill="#FFFFFF" opacity="0.58"/>
+  <!-- Angled sporty cream/gel squeeze tube -->
+  <g transform="rotate(-38 11.5 11.2)">
+    <!-- Crimped flat top seal -->
+    <rect x="6.5" y="1.8" width="10" height="2.8" rx="0.9" fill="#FFFFFF"/>
+    <!-- Crimp ridge shadow -->
+    <rect x="7.5" y="4.8" width="8" height="0.9" rx="0.4" fill="#FFFFFF" opacity="0.42"/>
+    <!-- Wide sporty tube body with translucent brand stripe -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M6.4 6H16.6L14.5 15.2H8.5L6.4 6ZM8.1 9.5H14.9L14.4 11.9H8.6L8.1 9.5Z" fill="#FFFFFF"/>
+    <!-- Translucent inner brand stripe -->
+    <path d="M8.1 9.5H14.9L14.4 11.9H8.6L8.1 9.5Z" fill="#FFFFFF" opacity="0.34"/>
+    <!-- Tube shoulder & nozzle tip -->
+    <path d="M9.1 15.6H13.9L13 17.8H10L9.1 15.6Z" fill="#FFFFFF" opacity="0.78"/>
+    <rect x="10.2" y="18.1" width="2.6" height="1.5" rx="0.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Rich sculpted cream swirl emerging from tip -->
+  <path d="M17.2 17.4C19.2 17.1 21 18.4 21 20.1C21 21.5 19.7 22.3 18.1 22.3C16.1 22.3 14.8 21.1 14.8 19.5C14.8 18.6 15.7 17.7 17.2 17.4Z" fill="#FFFFFF" opacity="0.88"/>
+</svg>

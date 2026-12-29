@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Outer explosive halo burst -->
+  <path d="M12 1.5L14.9 4.1L18.8 3.8L19.9 7.6L22.5 10.5L20.9 14L21.7 17.8L18 19L15.6 22L12 20.8L8.4 22L6 19L2.3 17.8L3.1 14L1.5 10.5L4.1 7.6L5.2 3.8L9.1 4.1L12 1.5Z" fill="#FFFFFF" opacity="0.22"/>
+  <!-- Bold starburst badge with crisp carved % sign -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 3L14.5 5.2L17.8 4.9L18.7 8.1L21 10.6L19.6 13.6L20.3 16.9L17.1 17.9L15 20.5L12 19.4L9 20.5L6.9 17.9L3.7 16.9L4.4 13.6L3 10.6L5.3 8.1L6.2 4.9L9.5 5.2L12 3ZM9.1 8C8 8 7.1 8.9 7.1 10C7.1 11.1 8 12 9.1 12C10.2 12 11.1 11.1 11.1 10C11.1 8.9 10.2 8 9.1 8ZM14.9 12.1C13.8 12.1 12.9 13 12.9 14.1C12.9 15.2 13.8 16.1 14.9 16.1C16 16.1 16.9 15.2 16.9 14.1C16.9 13 16 12.1 14.9 12.1ZM16.3 8.6L14.9 7.3L7.7 15.4L9.1 16.7L16.3 8.6Z" fill="#FFFFFF"/>
+</svg>

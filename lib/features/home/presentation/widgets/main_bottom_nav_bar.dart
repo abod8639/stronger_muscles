@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:stronger_muscles/core/components/app_svg_icon.dart';
+import 'package:stronger_muscles/core/constants/app_assets.dart';
 import 'package:stronger_muscles/core/constants/app_colors.dart';
 import 'package:stronger_muscles/features/cart/cart_feature.dart';
 import 'package:stronger_muscles/features/home/presentation/controllers/main_controller.dart';
@@ -26,6 +28,13 @@ class MainBottomNavigationBar extends ConsumerWidget {
         : ref.watch(mainControllerProvider);
     final cartState = ref.watch(cartControllerProvider);
 
+    final selectedColor =
+        theme.bottomNavigationBarTheme.selectedItemColor ??
+        theme.colorScheme.primary;
+    final unselectedColor =
+        theme.bottomNavigationBarTheme.unselectedItemColor ??
+        theme.colorScheme.onSurface.withValues(alpha: _unselectedOpacity);
+
     return BottomNavigationBar(
       landscapeLayout: BottomNavigationBarLandscapeLayout.centered,
       currentIndex: tabIndex,
@@ -44,12 +53,8 @@ class MainBottomNavigationBar extends ConsumerWidget {
       backgroundColor:
           theme.bottomNavigationBarTheme.backgroundColor ??
           theme.colorScheme.surface,
-      selectedItemColor:
-          theme.bottomNavigationBarTheme.selectedItemColor ??
-          theme.colorScheme.primary,
-      unselectedItemColor:
-          theme.bottomNavigationBarTheme.unselectedItemColor ??
-          theme.colorScheme.onSurface.withValues(alpha: _unselectedOpacity),
+      selectedItemColor: selectedColor,
+      unselectedItemColor: unselectedColor,
       selectedFontSize: _selectedFontSize,
       unselectedFontSize: _unselectedFontSize,
       showUnselectedLabels: true,
@@ -59,7 +64,23 @@ class MainBottomNavigationBar extends ConsumerWidget {
         context,
         tabIndex,
         cartState.valueOrNull?.length ?? 0,
+        selectedColor,
+        unselectedColor,
       ),
+    );
+  }
+
+  Widget _navIcon({
+    required bool isSelected,
+    required String activeAsset,
+    required String inactiveAsset,
+    required Color selectedColor,
+    required Color unselectedColor,
+  }) {
+    return AppSvgIcon(
+      isSelected ? activeAsset : inactiveAsset,
+      size: _iconSize,
+      color: isSelected ? selectedColor : unselectedColor,
     );
   }
 
@@ -67,21 +88,29 @@ class MainBottomNavigationBar extends ConsumerWidget {
     BuildContext context,
     int currentIndex,
     int cartCount,
+    Color selectedColor,
+    Color unselectedColor,
   ) {
     final l10n = AppLocalizations.of(context)!;
     return [
       BottomNavigationBarItem(
-        icon: Icon(
-          currentIndex == 0 ? Icons.home : Icons.home_outlined,
-          size: _iconSize,
+        icon: _navIcon(
+          isSelected: currentIndex == 0,
+          activeAsset: AppAssets.navHomeActive,
+          inactiveAsset: AppAssets.navHome,
+          selectedColor: selectedColor,
+          unselectedColor: unselectedColor,
         ),
         label: l10n.home,
         tooltip: l10n.navigateToHome,
       ),
       BottomNavigationBarItem(
-        icon: Icon(
-          currentIndex == 1 ? Icons.favorite : Icons.favorite_outline,
-          size: _iconSize,
+        icon: _navIcon(
+          isSelected: currentIndex == 1,
+          activeAsset: AppAssets.navWishlistActive,
+          inactiveAsset: AppAssets.navWishlist,
+          selectedColor: selectedColor,
+          unselectedColor: unselectedColor,
         ),
         label: l10n.wishlist,
         tooltip: l10n.navigateToWishlist,
@@ -92,20 +121,24 @@ class MainBottomNavigationBar extends ConsumerWidget {
           label: Text('$cartCount'),
           backgroundColor: AppColors.primary,
           textColor: AppColors.white,
-          child: Icon(
-            currentIndex == 2
-                ? Icons.shopping_cart
-                : Icons.shopping_cart_outlined,
-            size: _iconSize,
+          child: _navIcon(
+            isSelected: currentIndex == 2,
+            activeAsset: AppAssets.navCartActive,
+            inactiveAsset: AppAssets.navCart,
+            selectedColor: selectedColor,
+            unselectedColor: unselectedColor,
           ),
         ),
         label: l10n.cart,
         tooltip: l10n.navigateToCart,
       ),
       BottomNavigationBarItem(
-        icon: Icon(
-          currentIndex == 3 ? Icons.person : Icons.person_outline,
-          size: _iconSize,
+        icon: _navIcon(
+          isSelected: currentIndex == 3,
+          activeAsset: AppAssets.navProfileActive,
+          inactiveAsset: AppAssets.navProfile,
+          selectedColor: selectedColor,
+          unselectedColor: unselectedColor,
         ),
         label: l10n.profile,
         tooltip: l10n.navigateToProfile,

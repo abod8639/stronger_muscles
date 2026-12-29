@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Carry loop & flip cap -->
+  <path d="M9.6 4.4V3.4C9.6 2.5 10.3 1.8 11.2 1.8H12.8C13.7 1.8 14.4 2.5 14.4 3.4V4.4" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- Shaker dome lid -->
+  <path d="M5.5 7.4C5.5 5.7 7 4.4 8.7 4.4H15.3C17 4.4 18.5 5.7 18.5 7.4H5.5Z" fill="#FFFFFF"/>
+  <!-- Heavy shaker collar -->
+  <rect x="4.8" y="8" width="14.4" height="2.2" rx="1" fill="#FFFFFF"/>
+  <!-- Tapered shaker cup body (translucent glass/plastic) -->
+  <path d="M6.1 10.7H17.9L16.7 20.1C16.5 21.3 15.5 22.2 14.3 22.2H9.7C8.5 22.2 7.5 21.3 7.3 20.1L6.1 10.7Z" fill="#FFFFFF" opacity="0.34"/>
+  <!-- Dynamic filled amino liquid swirl wave inside shaker -->
+  <path d="M6.7 14.6C8.3 13.4 10.1 13.6 12 14.6C13.9 15.6 15.8 15.4 17.4 14.2L16.7 20.1C16.5 21.3 15.5 22.2 14.3 22.2H9.7C8.5 22.2 7.5 21.3 7.3 20.1L6.7 14.6Z" fill="#FFFFFF"/>
+  <!-- Rising energy bubbles -->
+  <circle cx="10.2" cy="12.6" r="1" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="14.1" cy="12" r="0.85" fill="#FFFFFF" opacity="0.7"/>
+  <!-- Highlight spark on body -->
+  <path d="M9 17.2C9.6 17.8 10.5 18 11.4 17.8" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.35"/>
+</svg>

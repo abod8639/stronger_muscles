@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Outer subtle power aura -->
+  <circle cx="12" cy="12.5" r="10" fill="#FFFFFF" opacity="0.14"/>
+  <!-- Ribbed protein tub lid -->
+  <rect x="5.5" y="2.2" width="13" height="3.2" rx="1.4" fill="#FFFFFF"/>
+  <!-- Lid grip ribs (cutout feel using translucent strip) -->
+  <rect x="6.6" y="5.8" width="10.8" height="1.2" rx="0.5" fill="#FFFFFF" opacity="0.45"/>
+  <!-- Heavy supplement tub body with carved lightning bolt (evenodd cutout) -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M5.4 7.3H18.6C20 7.3 21 8.4 21 9.8V18.8C21 20.5 19.6 21.8 18 21.8H6C4.4 21.8 3 20.5 3 18.8V9.8C3 8.4 4 7.3 5.4 7.3ZM13.3 9.7L8.6 15H11.8L10.7 19.6L15.4 14H12.2L13.3 9.7Z" fill="#FFFFFF"/>
+  <!-- Diagonal dynamic label stripe inside aura -->
+  <path d="M4.2 10.2H19.8V11.2H4.2V10.2Z" fill="#FFFFFF" opacity="0.22"/>
+  <path d="M4.2 18.3H19.8V19.3H4.2V18.3Z" fill="#FFFFFF" opacity="0.22"/>
+  <!-- Small energy spark top-right -->
+  <path d="M19.8 2.2L20.3 3.7L21.8 4.2L20.3 4.7L19.8 6.2L19.3 4.7L17.8 4.2L19.3 3.7L19.8 2.2Z" fill="#FFFFFF" opacity="0.5"/>
+</svg>

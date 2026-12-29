@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:stronger_muscles/core/components/components.dart';
+import 'package:stronger_muscles/core/constants/app_assets.dart';
 import 'package:stronger_muscles/core/constants/app_dimens.dart';
 import 'package:stronger_muscles/features/notifications/notifications_feature.dart';
 import 'package:stronger_muscles/features/search/presentation/controllers/product_search_controller.dart';
@@ -31,13 +32,13 @@ class SearchInputGroup extends ConsumerWidget {
         ),
         const SizedBox(width: AppDimens.spacingSm + 2),
         AppCircleIconButton(
-          icon: Icons.tune_rounded,
+          svgAsset: AppAssets.icFilter,
           tooltip: l10n.filter,
           onPressed: openSearch,
         ),
         const SizedBox(width: AppDimens.spacingSm + 2),
         AppCircleIconButton(
-          icon: Icons.notifications_outlined,
+          svgAsset: AppAssets.icNotification,
           tooltip: l10n.notifications,
           badgeCount: unreadCount,
           onPressed: () => context.push(AppRoutes.notifications),

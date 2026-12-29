@@ -24,6 +24,7 @@ export 'app_bottom_action_bar.dart';
 export 'app_order_item_tile.dart';
 export 'app_section_card.dart';
 export 'app_icon_tile.dart';
+export 'app_svg_icon.dart';
 export 'app_bottom_sheet_scaffold.dart';
 export 'app_gradient_banner.dart';
 export 'app_choice_chips.dart';

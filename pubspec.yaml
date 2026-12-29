@@ -64,6 +64,7 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/svg/
     - .env
   #   - images/a_dot_ham.jpeg
   # example:

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Power aura behind Mars vitality ring -->
+  <circle cx="10.2" cy="13.8" r="8" fill="#FFFFFF" opacity="0.16"/>
+  <!-- Bold diagonal arrow shaft + spearhead (up-right vitality & strength) -->
+  <path d="M14.5 9.5L20.4 3.6" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M14.8 3.2H20.8V9.2" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bold Mars ring with carved lightning strength core -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2 7C6.44 7 3.4 10.04 3.4 13.8C3.4 17.56 6.44 20.6 10.2 20.6C13.96 20.6 17 17.56 17 13.8C17 10.04 13.96 7 10.2 7ZM10.2 9.7C12.46 9.7 14.3 11.54 14.3 13.8C14.3 16.06 12.46 17.9 10.2 17.9C7.94 17.9 6.1 16.06 6.1 13.8C6.1 11.54 7.94 9.7 10.2 9.7Z" fill="#FFFFFF"/>
+  <!-- Power lightning core inside the ring -->
+  <path d="M11 10.7L7.9 14.3H10L9.4 17L12.5 13.3H10.4L11 10.7Z" fill="#FFFFFF"/>
+</svg>

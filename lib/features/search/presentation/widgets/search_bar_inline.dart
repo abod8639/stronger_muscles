@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:stronger_muscles/core/components/components.dart';
+import 'package:stronger_muscles/core/constants/app_assets.dart';
 import 'package:stronger_muscles/core/constants/app_dimens.dart';
 import 'package:stronger_muscles/features/search/presentation/widgets/product_search_autocomplete.dart';
 import 'package:stronger_muscles/features/search/presentation/widgets/search_bar.dart';
@@ -21,7 +22,7 @@ class SearchBarInline extends StatelessWidget {
           Expanded(child: ProductSearchAutocomplete(autofocus: isFocused)),
           const SizedBox(width: AppDimens.spacingMd),
           AppCircleIconButton(
-            icon: Icons.tune_rounded,
+            svgAsset: AppAssets.icFilter,
             tooltip: AppLocalizations.of(context)!.filter,
             onPressed: () => showFilterBottomSheet(context),
           ),

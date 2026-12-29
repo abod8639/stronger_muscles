@@ -1,24 +1,29 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:stronger_muscles/core/components/app_svg_icon.dart';
 import 'package:stronger_muscles/core/constants/app_colors.dart';
 import 'package:stronger_muscles/core/theme/theme.dart';
 
 /// Round, softly elevated icon button (filter, notifications, cart...),
 /// with an optional count badge.
 class AppCircleIconButton extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? svgAsset;
   final VoidCallback? onPressed;
   final String? tooltip;
   final int badgeCount;
   final double size;
+  final double iconSize;
 
   const AppCircleIconButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.svgAsset,
     required this.onPressed,
     this.tooltip,
     this.badgeCount = 0,
     this.size = 48.0,
-  });
+    this.iconSize = 22.0,
+  }) : assert(icon != null || svgAsset != null, 'Provide either icon or svgAsset');
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +50,9 @@ class AppCircleIconButton extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          child: Icon(icon, color: iconColor),
+          child: svgAsset != null
+              ? AppSvgIcon(svgAsset!, size: iconSize, color: iconColor)
+              : Icon(icon, color: iconColor),
         ),
       ),
     );
