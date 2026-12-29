@@ -23,6 +23,7 @@ class PromoModel with _$PromoModel {
     @JsonKey(name: 'target_type', defaultValue: 'none')
     required String targetType,
     @HiveField(7) @JsonKey(name: 'target_id') String? targetId,
+    @HiveField(8) @JsonKey(name: 'target_name') String? targetName,
   }) = _PromoModel;
 
   const PromoModel._();

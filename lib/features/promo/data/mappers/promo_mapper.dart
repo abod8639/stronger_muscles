@@ -12,6 +12,7 @@ extension PromoModelMapper on PromoModel {
     hexBackgroundColor: hexBackgroundColor,
     targetType: targetType,
     targetId: targetId,
+    targetName: targetName,
   );
 }
 
@@ -25,5 +26,6 @@ extension PromoEntityMapper on PromoEntity {
     hexBackgroundColor: hexBackgroundColor,
     targetType: targetType,
     targetId: targetId,
+    targetName: targetName,
   );
 }

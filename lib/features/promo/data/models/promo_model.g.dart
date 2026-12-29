@@ -25,13 +25,14 @@ class PromoModelImplAdapter extends TypeAdapter<_$PromoModelImpl> {
       hexBackgroundColor: fields[5] as String,
       targetType: fields[6] as String,
       targetId: fields[7] as String?,
+      targetName: fields[8] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, _$PromoModelImpl obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -47,7 +48,9 @@ class PromoModelImplAdapter extends TypeAdapter<_$PromoModelImpl> {
       ..writeByte(6)
       ..write(obj.targetType)
       ..writeByte(7)
-      ..write(obj.targetId);
+      ..write(obj.targetId)
+      ..writeByte(8)
+      ..write(obj.targetName);
   }
 
   @override
@@ -75,6 +78,7 @@ _$PromoModelImpl _$$PromoModelImplFromJson(Map<String, dynamic> json) =>
       hexBackgroundColor: json['background_color'] as String? ?? '#FFFFFF',
       targetType: json['target_type'] as String? ?? 'none',
       targetId: json['target_id'] as String?,
+      targetName: json['target_name'] as String?,
     );
 
 Map<String, dynamic> _$$PromoModelImplToJson(_$PromoModelImpl instance) =>
@@ -87,4 +91,5 @@ Map<String, dynamic> _$$PromoModelImplToJson(_$PromoModelImpl instance) =>
       'background_color': instance.hexBackgroundColor,
       'target_type': instance.targetType,
       'target_id': instance.targetId,
+      'target_name': instance.targetName,
     };
