@@ -15,12 +15,14 @@ class SearchPage extends ConsumerStatefulWidget {
   final bool isFocused;
   final String? initialQuery;
   final String? initialBrand;
+  final String? initialBrandId;
 
   const SearchPage({
     super.key,
     this.isFocused = false,
     this.initialQuery,
     this.initialBrand,
+    this.initialBrandId,
   });
 
   @override
@@ -34,8 +36,20 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final notifier = ref.read(productSearchControllerProvider.notifier);
-      if (widget.initialBrand != null && widget.initialBrand!.isNotEmpty) {
-        notifier.searchByBrand(widget.initialBrand!);
+      final hasBrand =
+          (widget.initialBrand != null && widget.initialBrand!.isNotEmpty) ||
+          (widget.initialBrandId != null && widget.initialBrandId!.isNotEmpty);
+      if (hasBrand) {
+        final alreadyActive =
+            notifier.hasSearched &&
+            notifier.selectedBrandId == widget.initialBrandId &&
+            notifier.selectedBrand == (widget.initialBrand ?? '').trim();
+        if (!alreadyActive) {
+          notifier.searchByBrand(
+            widget.initialBrand ?? '',
+            brandId: widget.initialBrandId,
+          );
+        }
       } else if (widget.initialQuery != null &&
           widget.initialQuery!.isNotEmpty) {
         notifier.onSearchChanged(widget.initialQuery!);

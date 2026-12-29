@@ -9,7 +9,10 @@ class SearchProductsUseCase {
 
   const SearchProductsUseCase(this.repository);
 
-  Future<Either<Failure, List<ProductEntity>>> call(String query) {
-    return repository.searchProducts(query);
+  Future<Either<Failure, List<ProductEntity>>> call(
+    String query, {
+    String? brandId,
+  }) {
+    return repository.searchProducts(query, brandId: brandId);
   }
 }

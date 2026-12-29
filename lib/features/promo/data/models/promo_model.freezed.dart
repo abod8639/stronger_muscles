@@ -42,6 +42,9 @@ mixin _$PromoModel {
   @HiveField(7)
   @JsonKey(name: 'target_id')
   String? get targetId => throw _privateConstructorUsedError;
+  @HiveField(8)
+  @JsonKey(name: 'target_name')
+  String? get targetName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -71,6 +74,7 @@ abstract class $PromoModelCopyWith<$Res> {
     @JsonKey(name: 'target_type', defaultValue: 'none')
     String targetType,
     @HiveField(7) @JsonKey(name: 'target_id') String? targetId,
+    @HiveField(8) @JsonKey(name: 'target_name') String? targetName,
   });
 }
 
@@ -95,6 +99,7 @@ class _$PromoModelCopyWithImpl<$Res, $Val extends PromoModel>
     Object? hexBackgroundColor = null,
     Object? targetType = null,
     Object? targetId = freezed,
+    Object? targetName = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -130,6 +135,10 @@ class _$PromoModelCopyWithImpl<$Res, $Val extends PromoModel>
                 ? _value.targetId
                 : targetId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            targetName: freezed == targetName
+                ? _value.targetName
+                : targetName // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -160,6 +169,7 @@ abstract class _$$PromoModelImplCopyWith<$Res>
     @JsonKey(name: 'target_type', defaultValue: 'none')
     String targetType,
     @HiveField(7) @JsonKey(name: 'target_id') String? targetId,
+    @HiveField(8) @JsonKey(name: 'target_name') String? targetName,
   });
 }
 
@@ -183,6 +193,7 @@ class __$$PromoModelImplCopyWithImpl<$Res>
     Object? hexBackgroundColor = null,
     Object? targetType = null,
     Object? targetId = freezed,
+    Object? targetName = freezed,
   }) {
     return _then(
       _$PromoModelImpl(
@@ -218,6 +229,10 @@ class __$$PromoModelImplCopyWithImpl<$Res>
             ? _value.targetId
             : targetId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        targetName: freezed == targetName
+            ? _value.targetName
+            : targetName // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -242,6 +257,7 @@ class _$PromoModelImpl extends _PromoModel {
     @JsonKey(name: 'target_type', defaultValue: 'none')
     required this.targetType,
     @HiveField(7) @JsonKey(name: 'target_id') this.targetId,
+    @HiveField(8) @JsonKey(name: 'target_name') this.targetName,
   }) : super._();
 
   factory _$PromoModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -276,10 +292,14 @@ class _$PromoModelImpl extends _PromoModel {
   @HiveField(7)
   @JsonKey(name: 'target_id')
   final String? targetId;
+  @override
+  @HiveField(8)
+  @JsonKey(name: 'target_name')
+  final String? targetName;
 
   @override
   String toString() {
-    return 'PromoModel(id: $id, title: $title, subtitle: $subtitle, imageUrl: $imageUrl, buttonText: $buttonText, hexBackgroundColor: $hexBackgroundColor, targetType: $targetType, targetId: $targetId)';
+    return 'PromoModel(id: $id, title: $title, subtitle: $subtitle, imageUrl: $imageUrl, buttonText: $buttonText, hexBackgroundColor: $hexBackgroundColor, targetType: $targetType, targetId: $targetId, targetName: $targetName)';
   }
 
   @override
@@ -300,7 +320,9 @@ class _$PromoModelImpl extends _PromoModel {
             (identical(other.targetType, targetType) ||
                 other.targetType == targetType) &&
             (identical(other.targetId, targetId) ||
-                other.targetId == targetId));
+                other.targetId == targetId) &&
+            (identical(other.targetName, targetName) ||
+                other.targetName == targetName));
   }
 
   @JsonKey(ignore: true)
@@ -315,6 +337,7 @@ class _$PromoModelImpl extends _PromoModel {
     hexBackgroundColor,
     targetType,
     targetId,
+    targetName,
   );
 
   @JsonKey(ignore: true)
@@ -345,6 +368,7 @@ abstract class _PromoModel extends PromoModel {
     @JsonKey(name: 'target_type', defaultValue: 'none')
     required final String targetType,
     @HiveField(7) @JsonKey(name: 'target_id') final String? targetId,
+    @HiveField(8) @JsonKey(name: 'target_name') final String? targetName,
   }) = _$PromoModelImpl;
   const _PromoModel._() : super._();
 
@@ -380,6 +404,10 @@ abstract class _PromoModel extends PromoModel {
   @HiveField(7)
   @JsonKey(name: 'target_id')
   String? get targetId;
+  @override
+  @HiveField(8)
+  @JsonKey(name: 'target_name')
+  String? get targetName;
   @override
   @JsonKey(ignore: true)
   _$$PromoModelImplCopyWith<_$PromoModelImpl> get copyWith =>
