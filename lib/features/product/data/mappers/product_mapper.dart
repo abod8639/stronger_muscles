@@ -18,6 +18,7 @@ extension ProductModelMapper on ProductModel {
     name: name?.toEntity(),
     description: description?.toEntity(),
     brand: brand,
+    brandId: brandId,
     category: category?.toEntity(),
     imageUrls: imageUrls.map((i) => i.toEntity()).toList(),
     hasVariants: hasVariants,
@@ -101,6 +102,7 @@ extension ProductSizeModelMapper on ProductSize {
     servings: servings,
     weight: weight,
     stockQuantity: stockQuantity,
+    flavors: flavors,
   );
 }
 

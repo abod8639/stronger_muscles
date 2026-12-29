@@ -1,8 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:stronger_muscles/core/errors/failures.dart';
-import 'package:stronger_muscles/features/product/product_feature.dart'
-    hide SearchProductsUseCase;
+import 'package:stronger_muscles/features/product/product_feature.dart';
 import 'package:stronger_muscles/features/search/domain/entities/price_bounds.dart';
 import 'package:stronger_muscles/features/search/domain/repositories/search_repository.dart';
 import 'package:stronger_muscles/features/search/domain/usecases/calculate_price_bounds_usecase.dart';

@@ -126,8 +126,8 @@ void main() {
       expect(result.isInStock, isTrue);
     });
 
-    test('SearchProductsUseCase filters products by name', () async {
-      final useCase = SearchProductsUseCase(mockProductRepository);
+    test('SearchCatalogProductsUseCase filters products by name', () async {
+      final useCase = SearchCatalogProductsUseCase(mockProductRepository);
       final either = await useCase('Whey');
 
       expect(either.isRight(), isTrue);

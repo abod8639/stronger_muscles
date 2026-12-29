@@ -90,21 +90,14 @@ class ProductModel with _$ProductModel {
     @JsonKey(name: 'usage_instructions')
     String? usageInstructions,
     @HiveField(33) @Default([]) List<String> warnings,
+    @HiveField(34) @JsonKey(name: 'display_order') @Default(0) int displayOrder,
+    @HiveField(35) @JsonKey(name: 'brand_id') String? brandId,
   }) = _ProductModel;
 
   const ProductModel._(); // Needed for custom getters
 
-  static final Expando<int> _orderExpando = Expando<int>();
-  int get displayOrder => _orderExpando[this] ?? 0;
-  set displayOrder(int value) => _orderExpando[this] = value;
-
-  factory ProductModel.fromJson(Map<String, dynamic> json) {
-    final model = _$ProductModelFromJson(json);
-    if (json.containsKey('display_order')) {
-      model.displayOrder = (json['display_order'] as num?)?.toInt() ?? 0;
-    }
-    return model;
-  }
+  factory ProductModel.fromJson(Map<String, dynamic> json) =>
+      _$ProductModelFromJson(json);
 
   /// Get the product name in the specified locale
   String getLocalizedName({String locale = 'en'}) {
@@ -196,6 +189,7 @@ class ProductModel with _$ProductModel {
     name: name?.toEntity(),
     description: description?.toEntity(),
     brand: brand,
+    brandId: brandId,
     category: category?.toEntity(),
     imageUrls: imageUrls.map((i) => i.toEntity()).toList(),
     hasVariants: hasVariants,
@@ -230,7 +224,7 @@ class ProductModel with _$ProductModel {
   );
 
   static ProductModel fromEntity(ProductEntity entity) {
-    final model = ProductModel(
+    return ProductModel(
       id: entity.id,
       name: entity.name != null
           ? LocalizedString.fromEntity(entity.name!)
@@ -239,6 +233,7 @@ class ProductModel with _$ProductModel {
           ? LocalizedString.fromEntity(entity.description!)
           : null,
       brand: entity.brand,
+      brandId: entity.brandId,
       category: entity.category != null
           ? ProductCategory.fromEntity(entity.category!)
           : null,
@@ -273,8 +268,7 @@ class ProductModel with _$ProductModel {
       countryOfOrigin: entity.countryOfOrigin,
       usageInstructions: entity.usageInstructions,
       warnings: entity.warnings,
+      displayOrder: entity.displayOrder,
     );
-    model.displayOrder = entity.displayOrder;
-    return model;
   }
 }

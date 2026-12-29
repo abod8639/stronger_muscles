@@ -5,9 +5,6 @@ import 'package:stronger_muscles/features/product/domain/entities/product_size_e
 part 'product_size_model.freezed.dart';
 part 'product_size_model.g.dart';
 
-final Expando<Map<String, dynamic>> _sizeMetaExpando =
-    Expando<Map<String, dynamic>>();
-
 @freezed
 @HiveType(typeId: 10, adapterName: 'ProductSizeAdapter')
 class ProductSize with _$ProductSize {
@@ -15,67 +12,16 @@ class ProductSize with _$ProductSize {
     @HiveField(0) @JsonKey(name: 'size') required String size,
     @HiveField(1) @JsonKey(name: 'price') required double price,
     @HiveField(2) @JsonKey(name: 'discount_price') double? discountPrice,
+    @HiveField(3) @JsonKey(name: 'servings') int? servings,
+    @HiveField(4) @JsonKey(name: 'weight') String? weight,
+    @HiveField(5) @JsonKey(name: 'stock_quantity') int? stockQuantity,
+    @HiveField(6) @JsonKey(name: 'flavors') List<String>? flavors,
   }) = _ProductSize;
 
   const ProductSize._();
 
-  int? get servings => _sizeMetaExpando[this]?['servings'] as int?;
-  set servings(int? value) {
-    final meta = _sizeMetaExpando[this] ?? <String, dynamic>{};
-    meta['servings'] = value;
-    _sizeMetaExpando[this] = meta;
-  }
-
-  String? get weight => _sizeMetaExpando[this]?['weight'] as String?;
-  set weight(String? value) {
-    final meta = _sizeMetaExpando[this] ?? <String, dynamic>{};
-    meta['weight'] = value;
-    _sizeMetaExpando[this] = meta;
-  }
-
-  int? get stockQuantity => _sizeMetaExpando[this]?['stockQuantity'] as int?;
-  set stockQuantity(int? value) {
-    final meta = _sizeMetaExpando[this] ?? <String, dynamic>{};
-    meta['stockQuantity'] = value;
-    _sizeMetaExpando[this] = meta;
-  }
-
-  List<String>? get flavors =>
-      _sizeMetaExpando[this]?['flavors'] as List<String>?;
-  set flavors(List<String>? value) {
-    final meta = _sizeMetaExpando[this] ?? <String, dynamic>{};
-    meta['flavors'] = value;
-    _sizeMetaExpando[this] = meta;
-  }
-
-  factory ProductSize.fromJson(Map<String, dynamic> json) {
-    final size = _$ProductSizeFromJson(json);
-    final rawServings = json['servings'] ?? json['servings_per_container'];
-    final servings = rawServings is num
-        ? rawServings.toInt()
-        : int.tryParse(rawServings?.toString() ?? '');
-    final weight = (json['weight'] ?? json['serving_size'])?.toString();
-    final rawStock =
-        json['stock_quantity'] ?? json['stockQuantity'] ?? json['stock'];
-    final stock = rawStock is num
-        ? rawStock.toInt()
-        : int.tryParse(rawStock?.toString() ?? '');
-    final rawFlavors = (json['flavors'] as List<dynamic>?)
-        ?.map((e) => e.toString())
-        .toList();
-    if (servings != null ||
-        (weight != null && weight.isNotEmpty) ||
-        stock != null ||
-        (rawFlavors != null && rawFlavors.isNotEmpty)) {
-      final meta = <String, dynamic>{};
-      if (servings != null) meta['servings'] = servings;
-      if (weight != null && weight.isNotEmpty) meta['weight'] = weight;
-      if (stock != null) meta['stockQuantity'] = stock;
-      if (rawFlavors != null) meta['flavors'] = rawFlavors;
-      _sizeMetaExpando[size] = meta;
-    }
-    return size;
-  }
+  factory ProductSize.fromJson(Map<String, dynamic> json) =>
+      _productSizeFromJson(json);
 
   double get effectivePrice => discountPrice ?? price;
   bool get hasDiscount => discountPrice != null && discountPrice! < price;
@@ -96,14 +42,53 @@ class ProductSize with _$ProductSize {
   );
 
   static ProductSize fromEntity(ProductSizeEntity entity) {
-    final s = ProductSize(
+    return ProductSize(
       size: entity.size,
       price: entity.price,
       discountPrice: entity.discountPrice,
+      servings: entity.servings,
+      weight: entity.weight,
+      stockQuantity: entity.stockQuantity,
+      flavors: entity.flavors,
     );
-    s.servings = entity.servings;
-    s.weight = entity.weight;
-    s.stockQuantity = entity.stockQuantity;
-    return s;
   }
+}
+
+ProductSize _productSizeFromJson(Map<String, dynamic> json) {
+  final normalized = Map<String, dynamic>.from(json);
+  if (!normalized.containsKey('servings') &&
+      normalized.containsKey('servings_per_container')) {
+    normalized['servings'] = normalized['servings_per_container'];
+  }
+  final rawServings = normalized['servings'];
+  if (rawServings is String) {
+    normalized['servings'] = int.tryParse(rawServings);
+  } else if (rawServings is num) {
+    normalized['servings'] = rawServings.toInt();
+  }
+
+  if (!normalized.containsKey('weight') &&
+      normalized.containsKey('serving_size')) {
+    normalized['weight'] = normalized['serving_size']?.toString();
+  } else if (normalized['weight'] != null) {
+    normalized['weight'] = normalized['weight'].toString();
+  }
+
+  final rawStock =
+      normalized['stock_quantity'] ??
+      normalized['stockQuantity'] ??
+      normalized['stock'];
+  if (rawStock is String) {
+    normalized['stock_quantity'] = int.tryParse(rawStock);
+  } else if (rawStock is num) {
+    normalized['stock_quantity'] = rawStock.toInt();
+  }
+
+  if (normalized['flavors'] is List) {
+    normalized['flavors'] = (normalized['flavors'] as List<dynamic>)
+        .map((e) => e.toString())
+        .toList();
+  }
+
+  return _$ProductSizeFromJson(normalized);
 }

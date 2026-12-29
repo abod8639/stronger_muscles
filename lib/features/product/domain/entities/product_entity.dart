@@ -10,6 +10,7 @@ class ProductEntity {
   final LocalizedStringEntity? name;
   final LocalizedStringEntity? description;
   final String? brand;
+  final String? brandId;
   final ProductCategoryEntity? category;
   final List<ImageUrlEntity> imageUrls;
   final bool hasVariants;
@@ -47,6 +48,7 @@ class ProductEntity {
     this.name,
     this.description,
     this.brand,
+    this.brandId,
     this.category,
     this.imageUrls = const [],
     this.hasVariants = false,
@@ -174,6 +176,7 @@ class ProductEntity {
     LocalizedStringEntity? name,
     LocalizedStringEntity? description,
     String? brand,
+    String? brandId,
     ProductCategoryEntity? category,
     List<ImageUrlEntity>? imageUrls,
     bool? hasVariants,
@@ -211,6 +214,7 @@ class ProductEntity {
       name: name ?? this.name,
       description: description ?? this.description,
       brand: brand ?? this.brand,
+      brandId: brandId ?? this.brandId,
       category: category ?? this.category,
       imageUrls: imageUrls ?? this.imageUrls,
       hasVariants: hasVariants ?? this.hasVariants,

@@ -10,14 +10,14 @@ import 'package:stronger_muscles/features/product/product_providers.dart';
 /// Strictly follows Clean Architecture with Constructor Dependency Injection and fpdart handling.
 class ProductsController extends StateNotifier<ProductsState> {
   final GetProductsUseCase _getProductsUseCase;
-  final SearchProductsUseCase _searchProductsUseCase;
+  final SearchCatalogProductsUseCase _searchProductsUseCase;
   final GetCachedProductsUseCase _getCachedProductsUseCase;
 
   Timer? _debounceTimer;
 
   ProductsController({
     required GetProductsUseCase getProductsUseCase,
-    required SearchProductsUseCase searchProductsUseCase,
+    required SearchCatalogProductsUseCase searchProductsUseCase,
     required GetCachedProductsUseCase getCachedProductsUseCase,
   }) : _getProductsUseCase = getProductsUseCase,
        _searchProductsUseCase = searchProductsUseCase,
@@ -148,7 +148,7 @@ final productsControllerProvider =
     StateNotifierProvider<ProductsController, ProductsState>((ref) {
       return ProductsController(
         getProductsUseCase: ref.watch(getProductsUseCaseProvider),
-        searchProductsUseCase: ref.watch(searchProductsUseCaseProvider),
+        searchProductsUseCase: ref.watch(searchCatalogProductsUseCaseProvider),
         getCachedProductsUseCase: ref.watch(getCachedProductsUseCaseProvider),
       );
     });

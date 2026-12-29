@@ -173,7 +173,6 @@ CustomTransitionPage<T> buildPageWithTransition<T>({
       switch (transitionType) {
         case PageTransitionType.fade:
           return FadeTransition(opacity: animation, child: child);
-        // TODO: Handle this case.
         case PageTransitionType.slideRight:
           return SlideTransition(
             position: Tween<Offset>(

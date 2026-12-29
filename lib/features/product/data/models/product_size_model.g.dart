@@ -20,19 +20,31 @@ class ProductSizeAdapter extends TypeAdapter<ProductSize> {
       size: fields[0] as String,
       price: fields[1] as double,
       discountPrice: fields[2] as double?,
+      servings: fields[3] as int?,
+      weight: fields[4] as String?,
+      stockQuantity: fields[5] as int?,
+      flavors: (fields[6] as List?)?.cast<String>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, ProductSize obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.size)
       ..writeByte(1)
       ..write(obj.price)
       ..writeByte(2)
-      ..write(obj.discountPrice);
+      ..write(obj.discountPrice)
+      ..writeByte(3)
+      ..write(obj.servings)
+      ..writeByte(4)
+      ..write(obj.weight)
+      ..writeByte(5)
+      ..write(obj.stockQuantity)
+      ..writeByte(6)
+      ..write(obj.flavors);
   }
 
   @override
@@ -55,6 +67,11 @@ _$ProductSizeImpl _$$ProductSizeImplFromJson(Map<String, dynamic> json) =>
       size: json['size'] as String,
       price: (json['price'] as num).toDouble(),
       discountPrice: (json['discount_price'] as num?)?.toDouble(),
+      servings: (json['servings'] as num?)?.toInt(),
+      weight: json['weight'] as String?,
+      stockQuantity: (json['stock_quantity'] as num?)?.toInt(),
+      flavors:
+          (json['flavors'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$$ProductSizeImplToJson(_$ProductSizeImpl instance) =>
@@ -62,4 +79,8 @@ Map<String, dynamic> _$$ProductSizeImplToJson(_$ProductSizeImpl instance) =>
       'size': instance.size,
       'price': instance.price,
       'discount_price': instance.discountPrice,
+      'servings': instance.servings,
+      'weight': instance.weight,
+      'stock_quantity': instance.stockQuantity,
+      'flavors': instance.flavors,
     };

@@ -83,9 +83,10 @@ final getProductByIdUseCaseProvider = Provider<GetProductByIdUseCase>((ref) {
   return GetProductByIdUseCase(ref.watch(productRepositoryProvider));
 });
 
-final searchProductsUseCaseProvider = Provider<SearchProductsUseCase>((ref) {
-  return SearchProductsUseCase(ref.watch(productRepositoryProvider));
-});
+final searchCatalogProductsUseCaseProvider =
+    Provider<SearchCatalogProductsUseCase>((ref) {
+      return SearchCatalogProductsUseCase(ref.watch(productRepositoryProvider));
+    });
 
 final getCachedProductsUseCaseProvider = Provider<GetCachedProductsUseCase>((
   ref,

@@ -51,13 +51,15 @@ class ProductModelAdapter extends TypeAdapter<ProductModel> {
       countryOfOrigin: fields[31] as String?,
       usageInstructions: fields[32] as String?,
       warnings: (fields[33] as List).cast<String>(),
+      displayOrder: fields[34] as int,
+      brandId: fields[35] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ProductModel obj) {
     writer
-      ..writeByte(34)
+      ..writeByte(36)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -125,7 +127,11 @@ class ProductModelAdapter extends TypeAdapter<ProductModel> {
       ..writeByte(32)
       ..write(obj.usageInstructions)
       ..writeByte(33)
-      ..write(obj.warnings);
+      ..write(obj.warnings)
+      ..writeByte(34)
+      ..write(obj.displayOrder)
+      ..writeByte(35)
+      ..write(obj.brandId);
   }
 
   @override
@@ -143,74 +149,76 @@ class ProductModelAdapter extends TypeAdapter<ProductModel> {
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$ProductModelImpl _$$ProductModelImplFromJson(
-  Map<String, dynamic> json,
-) => _$ProductModelImpl(
-  id: json['id'] as String,
-  name: json['name'] == null
-      ? null
-      : LocalizedString.fromJson(json['name'] as Map<String, dynamic>),
-  description: json['description'] == null
-      ? null
-      : LocalizedString.fromJson(json['description'] as Map<String, dynamic>),
-  brand: json['brand'] as String?,
-  category: json['category'] == null
-      ? null
-      : ProductCategory.fromJson(json['category'] as Map<String, dynamic>),
-  imageUrls:
-      (json['imageUrls'] as List<dynamic>?)
-          ?.map((e) => ImageUrl.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  hasVariants: json['has_variants'] as bool? ?? false,
-  price: (json['price'] as num?)?.toDouble() ?? 0,
-  discountPrice: (json['discount_price'] as num?)?.toDouble(),
-  stockQuantity: (json['stock_quantity'] as num?)?.toInt() ?? 0,
-  averageRating: (json['average_rating'] as num?)?.toDouble() ?? 0.0,
-  reviewCount: (json['review_count'] as num?)?.toInt() ?? 0,
-  servingSize: json['serving_size'] as String?,
-  servingsPerContainer: (json['servings_per_container'] as num?)?.toInt() ?? 0,
-  nutritionFacts: json['nutrition_facts'] as Map<String, dynamic>?,
-  flavors:
-      (json['flavors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const [],
-  productSizes:
-      (json['product_sizes'] as List<dynamic>?)
-          ?.map((e) => ProductSize.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
-  size:
-      (json['size'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const [],
-  tags:
-      (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const [],
-  weight: (json['weight'] as num?)?.toDouble(),
-  isActive: json['is_active'] as bool? ?? true,
-  isBackgroundWhite: json['is_background_white'] as bool? ?? false,
-  featured: json['featured'] as bool? ?? false,
-  newArrival: json['new_arrival'] as bool? ?? false,
-  bestSeller: json['best_seller'] as bool? ?? false,
-  sku: json['sku'] as String?,
-  totalSales: (json['total_sales'] as num?)?.toInt() ?? 0,
-  createdAt: json['created_at'] == null
-      ? null
-      : DateTime.parse(json['created_at'] as String),
-  updatedAt: json['updated_at'] == null
-      ? null
-      : DateTime.parse(json['updated_at'] as String),
-  ingredients:
-      (json['ingredients'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
-  manufacturer: json['manufacturer'] as String?,
-  countryOfOrigin: json['country_of_origin'] as String?,
-  usageInstructions: json['usage_instructions'] as String?,
-  warnings:
-      (json['warnings'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const [],
-);
+_$ProductModelImpl _$$ProductModelImplFromJson(Map<String, dynamic> json) =>
+    _$ProductModelImpl(
+      id: json['id'] as String,
+      name: json['name'] == null
+          ? null
+          : LocalizedString.fromJson(json['name'] as Map<String, dynamic>),
+      description: json['description'] == null
+          ? null
+          : LocalizedString.fromJson(
+              json['description'] as Map<String, dynamic>),
+      brand: json['brand'] as String?,
+      category: json['category'] == null
+          ? null
+          : ProductCategory.fromJson(json['category'] as Map<String, dynamic>),
+      imageUrls: (json['imageUrls'] as List<dynamic>?)
+              ?.map((e) => ImageUrl.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      hasVariants: json['has_variants'] as bool? ?? false,
+      price: (json['price'] as num?)?.toDouble() ?? 0,
+      discountPrice: (json['discount_price'] as num?)?.toDouble(),
+      stockQuantity: (json['stock_quantity'] as num?)?.toInt() ?? 0,
+      averageRating: (json['average_rating'] as num?)?.toDouble() ?? 0.0,
+      reviewCount: (json['review_count'] as num?)?.toInt() ?? 0,
+      servingSize: json['serving_size'] as String?,
+      servingsPerContainer:
+          (json['servings_per_container'] as num?)?.toInt() ?? 0,
+      nutritionFacts: json['nutrition_facts'] as Map<String, dynamic>?,
+      flavors: (json['flavors'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      productSizes: (json['product_sizes'] as List<dynamic>?)
+              ?.map((e) => ProductSize.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      size:
+          (json['size'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+              const [],
+      tags:
+          (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+              const [],
+      weight: (json['weight'] as num?)?.toDouble(),
+      isActive: json['is_active'] as bool? ?? true,
+      isBackgroundWhite: json['is_background_white'] as bool? ?? false,
+      featured: json['featured'] as bool? ?? false,
+      newArrival: json['new_arrival'] as bool? ?? false,
+      bestSeller: json['best_seller'] as bool? ?? false,
+      sku: json['sku'] as String?,
+      totalSales: (json['total_sales'] as num?)?.toInt() ?? 0,
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
+      ingredients: (json['ingredients'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      manufacturer: json['manufacturer'] as String?,
+      countryOfOrigin: json['country_of_origin'] as String?,
+      usageInstructions: json['usage_instructions'] as String?,
+      warnings: (json['warnings'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      displayOrder: (json['display_order'] as num?)?.toInt() ?? 0,
+      brandId: json['brand_id'] as String?,
+    );
 
 Map<String, dynamic> _$$ProductModelImplToJson(_$ProductModelImpl instance) =>
     <String, dynamic>{
@@ -248,4 +256,6 @@ Map<String, dynamic> _$$ProductModelImplToJson(_$ProductModelImpl instance) =>
       'country_of_origin': instance.countryOfOrigin,
       'usage_instructions': instance.usageInstructions,
       'warnings': instance.warnings,
+      'display_order': instance.displayOrder,
+      'brand_id': instance.brandId,
     };
