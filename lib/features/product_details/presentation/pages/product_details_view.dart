@@ -20,6 +20,15 @@ import 'package:stronger_muscles/features/product_details/presentation/widgets/p
 import 'package:stronger_muscles/features/product_details/presentation/widgets/product_supplement_facts_section.dart';
 import 'package:stronger_muscles/l10n/generated/app_localizations.dart';
 
+/// Fetches full product details (`nutrition_facts`, `ingredients`,
+/// `usage_instructions`, `warnings`) since list payloads omit heavy fields.
+final productDetailHydrationProvider = FutureProvider.autoDispose
+    .family<ProductEntity?, String>((ref, productId) async {
+      final getProductById = ref.watch(getProductByIdUseCaseProvider);
+      final result = await getProductById(productId);
+      return result.fold((_) => null, (entity) => entity);
+    });
+
 class ProductDetailsView extends ConsumerWidget {
   final ProductEntity? product;
   final String? initialFlavor;
@@ -61,7 +70,11 @@ class ProductDetailsView extends ConsumerWidget {
       );
     }
 
-    final effectiveProd = ProductModel.fromEntity(product!);
+    final hydratedEntity = ref
+        .watch(productDetailHydrationProvider(product!.id))
+        .valueOrNull;
+    final resolvedEntity = hydratedEntity ?? product!;
+    final effectiveProd = ProductModel.fromEntity(resolvedEntity);
     final locale = Localizations.localeOf(context).languageCode;
     final provider = productDetailsControllerProvider(
       effectiveProd,
@@ -112,7 +125,7 @@ class ProductDetailsView extends ConsumerWidget {
                       : null,
                 ),
                 smallGap,
-                ProductBadges.fromEntity(product: product!, alpha: 0.1),
+                ProductBadges.fromEntity(product: resolvedEntity, alpha: 0.1),
                 gap,
                 ImageListView(product: effectiveProd),
                 if (effectiveProd.flavors.isNotEmpty) ...[
