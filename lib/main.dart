@@ -11,7 +11,7 @@ import 'package:stronger_muscles/core/theme/app_theme.dart';
 import 'package:stronger_muscles/bootstrap/hive_init.dart';
 import 'package:stronger_muscles/features/notifications/notifications_feature.dart';
 import 'package:stronger_muscles/routes/routes.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as fl;
 import 'package:stronger_muscles/l10n/generated/app_localizations.dart';
 import 'package:stronger_muscles/core/auth/auth_state_provider.dart';
 import 'package:stronger_muscles/core/services/crash_reporting_service.dart';
@@ -81,10 +81,9 @@ class _MyAppState extends ConsumerState<MyApp> {
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       routerConfig: router,
       localizationsDelegates: const [
-        AppLocalizations.delegate,
-        // GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...AppLocalizations.localizationsDelegates,
+        // Required by packages still using package:flutter/material.dart (e.g. easy_image_viewer).
+        fl.GlobalMaterialLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,

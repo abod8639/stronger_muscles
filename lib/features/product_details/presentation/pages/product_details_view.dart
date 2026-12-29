@@ -17,6 +17,7 @@ import 'package:stronger_muscles/features/product_details/presentation/widgets/p
 import 'package:stronger_muscles/features/product_details/presentation/widgets/product_price.dart';
 import 'package:stronger_muscles/features/product_details/presentation/widgets/product_reviews_section.dart';
 import 'package:stronger_muscles/features/product_details/presentation/widgets/product_size_selector.dart';
+import 'package:stronger_muscles/features/product_details/presentation/widgets/product_supplement_facts_section.dart';
 import 'package:stronger_muscles/l10n/generated/app_localizations.dart';
 
 class ProductDetailsView extends ConsumerWidget {
@@ -136,6 +137,11 @@ class ProductDetailsView extends ConsumerWidget {
                 ProductDescriptionSection(product: effectiveProd),
                 gap,
                 ProductInfoSection(
+                  product: effectiveProd,
+                  selectedSize: detailsState.selectedSizeObject,
+                ),
+                gap,
+                ProductSupplementFactsSection(
                   product: effectiveProd,
                   selectedSize: detailsState.selectedSizeObject,
                 ),
